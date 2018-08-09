@@ -14,7 +14,7 @@ picture: assets/images/profile.jpg
 # and specify source (external or local).
 resume: true
 resume-external: true
-resume-url: https://google.com/?q=my+resume
+resume-url: https://www.linkedin.com/in/alex-olar
 
 url: https://qbeer.github.io
 
@@ -29,12 +29,10 @@ analytics-google: 'UA-123638352-1'
 
 # if you don't want comments in your posts, leave categories empty
 disqus:
-  shortname: alex-olar # enter this from your disqus account
+  shortname: alex_olar # enter this from your disqus account
   categories: [blog, project] # only show disqus for posts that have these categories
 
-facebook: qbeer666
 twitter: dumbo1123581321
-instagram: qbeer666
 linkedin: alex-olar
 youtube: Qbeer666
 github: qbeer
