@@ -47,20 +47,20 @@ alt="PWA demo" width="240" height="180" border="2" /></a>
 
 The backend is already capable of listing all upcoming events in different calendars based on selection, that is the purpose of the small popup window on the `/calendar` endpoint. Inserting a new event in a calendar is also implemented on the backend but not yet on the frontend. It is also possible to list all the calendars that are in the Google Account. The endpoints are the following:
 
----
-
 <center>
+
+---
 
 | METHOD        | Endpoint   |
 | ------------- |:-------------:|
-| `POST`      | `/save?calendarId=<calendarId>` |
-|  `GET`     | `/calendars`     |
-| `GET` | `/all?calendarId=<calendarId>`      |
-| `POST`   | `/update?calendarId=<calendarId>&eventId=<eventId>` |
-
-</center>
+| **`POST`**   | `/save?calendarId=<calendarId>`                     |
+|  **`GET`**   | `/calendars`                                        |
+| **`GET`**    | `/all?calendarId=<calendarId>`                      |
+| **`POST`**   | `/update?calendarId=<calendarId>&eventId=<eventId>` |
 
 ---
+
+</center>
 
 This can be tested on [MakeEvents Backend](https://makevents-be.herokuapp.com). This is not secured yet with a web token but it will be in the long run so only the frontend page could access it, altough I don't think that anyone would want to hack others events. :)
 
