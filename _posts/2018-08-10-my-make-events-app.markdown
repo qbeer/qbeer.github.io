@@ -49,8 +49,8 @@ The backend is already capable of listing all upcoming events in different calen
 
 ---
 
-| METHOD        | Endpoint   |
-| ------------- |:-------------:|
+| **METHOD**   | *Endpoint*                                          |
+| ------------ |:---------------------------------------------------:|
 | **`POST`**   | `/save?calendarId=<calendarId>`                     |
 |  **`GET`**   | `/calendars`                                        |
 | **`GET`**    | `/all?calendarId=<calendarId>`                      |
