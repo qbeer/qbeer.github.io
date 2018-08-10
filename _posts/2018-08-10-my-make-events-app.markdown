@@ -13,6 +13,7 @@ tag:
 - expressjs
 star: true
 category: project
+projects: true
 author: alexolar
 description: An Angular app with NodeJS backend that serves as an event app to easily join and create events for groups
 ---
@@ -42,7 +43,11 @@ alt="PWA demo" width="240" height="180" border="2" /></a>
 
 ---
 
+### Backend
+
 The backend is already capable of listing all upcoming events in different calendars based on selection, that is the purpose of the small popup window on the `/calendar` endpoint. Inserting a new event in a calendar is also implemented on the backend but not yet on the frontend. It is also possible to list all the calendars that are in the Google Account. The endpoints are the following:
+
+---
 
 <center>
 
@@ -52,11 +57,14 @@ The backend is already capable of listing all upcoming events in different calen
 |  `GET`     | `/calendars`     |
 | `GET` | `/all?calendarId=<calendarId>`      |
 | `POST`   | `/update?calendarId=<calendarId>&eventId=<eventId>` |
-|
 
 </center>
 
+---
+
 This can be tested on [MakeEvents Backend](https://makevents-be.herokuapp.com). This is not secured yet with a web token but it will be in the long run so only the frontend page could access it, altough I don't think that anyone would want to hack others events. :)
+
+### Frontend
 
 The frontend is pure Angular as I am not using `ngrx`, no store no `Redux` like behaviour since the app is pretty small and I didn't want ot make it harder to code but I am starting to see the disadvantages of this approuch as I am moving on with implementing more complex features. 
 
@@ -71,4 +79,9 @@ alt="MakeEvents App Demo" width="340" height="280" border="2" /></a>
 
 So far this is the state of the app. I am planning to improving it by a lot, but this is the first app that I built completely alone with no help of others and doing every detail on my own.
 
-@Regards, Alex
+Links to the GitHub repositories:
+
+- [MakeEvents Backend](https://github.com/qbeer/EventsAppBE)
+- [MakeEvents Frontend](https://github.com/qbeer/EventsAppFE)
+
+## @Regards, Alex
