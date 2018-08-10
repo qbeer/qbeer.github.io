@@ -5,7 +5,6 @@ date: 2018-08-09 12:00
 image: /assets/images/typescript-express-nodejs.jpg
 headerImage: true
 tag:
-- markdown
 - nodejs
 - backend
 - typescript

@@ -32,7 +32,7 @@ disqus:
   shortname: qbeer-github-io # enter this from your disqus account
   categories: [blog, project] # only show disqus for posts that have these categories
 
-twitter: dumbo1123581321
+twitter: qbeer666
 linkedin: alex-olar
 youtube: Qbeer666
 github: qbeer
@@ -44,6 +44,7 @@ authors:
         bio: Christian, foodie, physicist, tech enthusiast
         external-image: false
         picture: assets/images/profile.jpg
+        twitter: qbeer666
         linkedin: alex-olar
 
 # do you want a larger site? change the option below
