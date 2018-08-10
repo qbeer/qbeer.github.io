@@ -36,8 +36,8 @@ Moving on to the frontend part, I use `Angular`. I set up a PWA (progressive web
 ---
 
 <div align="center">
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=qLDgB52Z6aE
-" target="_blank"><img src="http://img.youtube.com/vi/qLDgB52Z6aE/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=qLDgB52Z6aE
+" target="_blank"><img src="https://img.youtube.com/vi/qLDgB52Z6aE/0.jpg" 
 alt="PWA demo" width="240" height="180" border="2" /></a>
 </div>
 
