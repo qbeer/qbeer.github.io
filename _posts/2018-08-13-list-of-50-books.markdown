@@ -26,6 +26,7 @@ I am trying to get through these books in the upcoming year. It was intended to 
 1. [TypeScript docs](https://www.typescriptlang.org/docs/home.html)
 
 2. [Deep Learning Course - MIT](http://www.deeplearningbook.org/)
+    * started
 
 3. [Markus Zusak - The Book Thief](https://www.goodreads.com/book/show/19063.The_Book_Thief?from_search=true)
 
@@ -36,11 +37,18 @@ I am trying to get through these books in the upcoming year. It was intended to 
 6. [Neil Gaiman - Norse mythology](https://www.goodreads.com/book/show/37903770-norse-mythology?ac=1&from_search=true)
 
 7. [Robert C. Martin - Clean Code](https://www.goodreads.com/book/show/3735293-clean-code?ac=1&from_search=true)
+    * started, finally need to dig deep in second and third part of it
 
 8. [Soren Kierkegaard - Practice in Christianity](https://www.goodreads.com/book/show/95265.Practice_in_Christianity?from_search=true)
 
-9. [Kathryn Stockett - The Help](https://www.goodreads.com/book/show/4667024-the-help?ac=1&from_search=true)
+9.  [Kathryn Stockett - The Help](https://www.goodreads.com/book/show/4667024-the-help?ac=1&from_search=true)
 
 10. [William Paul Young - The Shack](https://www.goodreads.com/book/show/40874325-the-shack?from_search=true)
+    * already read, the task is to reread
 
 11. [Ulrich Boser - Learn Better](https://www.goodreads.com/book/show/30038905-learn-better?ac=1&from_search=true)
+
+12. [Quaran](https://quran.com/?local=en)
+
+13. [Spring Boot Manual](https://docs.spring.io/spring-boot/docs/2.0.4.RELEASE/reference/pdf/spring-boot-reference.pdf)
+    * started
