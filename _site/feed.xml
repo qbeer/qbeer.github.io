@@ -1,4 +1,177 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.7.3">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2018-08-13T17:02:19+02:00</updated><id>http://localhost:4000/</id><title type="html">Alex Olar</title><subtitle>A blog for me to geek out on things.</subtitle><entry><title type="html">List of 50 books for the upcoming year</title><link href="http://localhost:4000/list-of-50-books/" rel="alternate" type="text/html" title="List of 50 books for the upcoming year" /><published>2018-08-13T16:00:00+02:00</published><updated>2018-08-13T16:00:00+02:00</updated><id>http://localhost:4000/list-of-50-books</id><content type="html" xml:base="http://localhost:4000/list-of-50-books/">&lt;h1 id=&quot;book-list---the-great-50&quot;&gt;Book list - The Great 50&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.7.3">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2018-08-16T21:26:35+02:00</updated><id>http://localhost:4000/</id><title type="html">Alex Olar</title><subtitle>A blog for me to geek out on things.</subtitle><entry><title type="html">Building a Spring Boot application using Java</title><link href="http://localhost:4000/building-a-spring-boot-rest-api/" rel="alternate" type="text/html" title="Building a Spring Boot application using Java" /><published>2018-08-16T21:00:00+02:00</published><updated>2018-08-16T21:00:00+02:00</updated><id>http://localhost:4000/building-a-spring-boot-rest-api</id><content type="html" xml:base="http://localhost:4000/building-a-spring-boot-rest-api/">&lt;h1 id=&quot;spring&quot;&gt;Spring&lt;/h1&gt;
+
+&lt;p&gt;Using Gradle it is pretty easy to start a new project. I am using &lt;code class=&quot;highlighter-rouge&quot;&gt;Gradle 4.9&lt;/code&gt; and &lt;code class=&quot;highlighter-rouge&quot;&gt;Java 10&lt;/code&gt; by default and &lt;code class=&quot;highlighter-rouge&quot;&gt;IntellIJ IDEA&lt;/code&gt; for editing. I am using the command line to run basic commands for initialization.&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;gradle init &lt;span class=&quot;nt&quot;&gt;--type&lt;/span&gt; java-application
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;This creates the following tree structure:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+|-- build.gradle
+|-- gradle
+|   &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; wrapper
+|       |-- gradle-wrapper.jar
+|       |-- gradle-wrapper.properties
+|-- gradlew
+|-- gradlew.bat
+|-- settings.gradle
+&lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; src
+    |-- main
+    |   &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; java
+    |       &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; App.java
+    &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;test&lt;/span&gt;
+        &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; java
+            &lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;--&lt;/span&gt; AppTest.java
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;Let’s update the project name in &lt;code class=&quot;highlighter-rouge&quot;&gt;settings.gradle&lt;/code&gt; and the &lt;code class=&quot;highlighter-rouge&quot;&gt;build.gradle&lt;/code&gt; file should be modified as well to suit our needs properly.&lt;/p&gt;
+
+&lt;div class=&quot;language-java highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;cm&quot;&gt;/*
+* build.gradle file
+*/&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;buildscript&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;repositories&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;n&quot;&gt;mavenCentral&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;()&lt;/span&gt;
+    &lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;dependencies&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;n&quot;&gt;classpath&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;org.springframework.boot:spring-boot-gradle-plugin:2.0.3.RELEASE&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+    &lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;plugins&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;id&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;java&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;id&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;application&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;apply&lt;/span&gt; &lt;span class=&quot;nl&quot;&gt;plugin:&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;org&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;springframework&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;boot&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;apply&lt;/span&gt; &lt;span class=&quot;nl&quot;&gt;plugin:&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;io&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;spring&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;dependency&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;management&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;bootJar&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;baseName&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;projects&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;name&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;version&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;0.1&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;dependencies&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;compile&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;com&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;google&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;guava&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;nl&quot;&gt;guava:&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;23.0&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;compile&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;org.springframework.boot:spring-boot-starter-web&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;testCompile&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;nl&quot;&gt;junit:junit:&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;4.12&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;repositories&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;mavenCentral&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;()&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;jcenter&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;()&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;language-java highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;cm&quot;&gt;/*
+* settings.gradle file
+*/&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;rootProject&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;name&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;spring&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;boot&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;basic&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;'&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;The Spring framework provides support for creating a lot of Java files that enables the developer to focus on building the business logic instead of creating boiler plate code. With annotations on simple POJOs one can acquire a much more flexible and way more elaborate code.&lt;/p&gt;
+
+&lt;p&gt;Moving on to the &lt;code class=&quot;highlighter-rouge&quot;&gt;App.java&lt;/code&gt; file we should set up a &lt;code class=&quot;highlighter-rouge&quot;&gt;@SpringBootApplication&lt;/code&gt;. This annotation provides support to set up a &lt;code class=&quot;highlighter-rouge&quot;&gt;Tomcat&lt;/code&gt; server running on port &lt;code class=&quot;highlighter-rouge&quot;&gt;8080&lt;/code&gt; by default. In order to be able to run the application we should create an &lt;code class=&quot;highlighter-rouge&quot;&gt;app&lt;/code&gt; package inside &lt;code class=&quot;highlighter-rouge&quot;&gt;src/main/java&lt;/code&gt; because otherwise the framwork fails to detect our app.&lt;/p&gt;
+
+&lt;div class=&quot;language-java highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;cm&quot;&gt;/*
+* App.java file
+*/&lt;/span&gt;
+
+&lt;span class=&quot;kn&quot;&gt;package&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;app&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;;&lt;/span&gt;
+
+&lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;org.springframework.boot.SpringApplication&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;;&lt;/span&gt;
+&lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;org.springframework.boot.autoconfigure.SpringBootApplication&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;;&lt;/span&gt;
+
+&lt;span class=&quot;nd&quot;&gt;@SpringBootApplication&lt;/span&gt;
+&lt;span class=&quot;kd&quot;&gt;public&lt;/span&gt; &lt;span class=&quot;kd&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;App&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+
+    &lt;span class=&quot;kd&quot;&gt;public&lt;/span&gt; &lt;span class=&quot;kd&quot;&gt;static&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;void&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;main&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;String&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;[]&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;args&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;n&quot;&gt;SpringApplication&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;run&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;App&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;na&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;args&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;);&lt;/span&gt;
+    &lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;Let’s move on with defineing endpoint for serving static &lt;code class=&quot;highlighter-rouge&quot;&gt;html&lt;/code&gt; content from a folder with &lt;code class=&quot;highlighter-rouge&quot;&gt;css&lt;/code&gt; and &lt;code class=&quot;highlighter-rouge&quot;&gt;js&lt;/code&gt; files. For this, I downloaded a project from a public site hosting basic templates &lt;a href=&quot;https://www.html5webtemplates.co.uk/downloads/Elements.zip&quot;&gt;here&lt;/a&gt;. Copying the content inside the &lt;code class=&quot;highlighter-rouge&quot;&gt;src/main/resources/static&lt;/code&gt; folder of our apllication we can easilly serve static content with our Spring App. Folder structure should look like this:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+├── build.gradle
+├── gradle
+│   └── wrapper
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+├── gradlew
+├── gradlew.bat
+├── settings.gradle
+└── src
+    └── main
+        ├── java
+        │   └── app
+        │       └── App.java
+        └── resources
+            └── static
+                ├── css/
+                ├── elements.html
+                ├── fonts/
+                ├── images/
+                ├── index.html
+                ├── js/
+                ├── left-sidebar.html
+                ├── no-sidebar.html
+                ├── right-sidebar.html
+                └── sass/
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;I deleted the test folder after this step. By default, Spring uses the static folder under resources to serve static content. Now with &lt;code class=&quot;highlighter-rouge&quot;&gt;gradle bootRun&lt;/code&gt; the application is served.&lt;/p&gt;
+
+&lt;div align=&quot;center&quot;&gt;
+&lt;img src=&quot;../assets/images/spring-page.png&quot; alt=&quot;Spring static page&quot; width=&quot;420&quot; height=&quot;380&quot; border=&quot;2&quot; /&gt;
+&lt;/div&gt;
+
+&lt;p&gt;Basically that is it. When we finished this we can create a docker image with &lt;code class=&quot;highlighter-rouge&quot;&gt;Java&lt;/code&gt; that runs our jar file. After &lt;code class=&quot;highlighter-rouge&quot;&gt;gradle bootRun&lt;/code&gt; was executed a jar file was created in &lt;code class=&quot;highlighter-rouge&quot;&gt;build/libs&lt;/code&gt; folder. Creating a &lt;code class=&quot;highlighter-rouge&quot;&gt;Docker&lt;/code&gt; file:&lt;/p&gt;
+
+&lt;div class=&quot;language-docker highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;FROM&lt;/span&gt;&lt;span class=&quot;s&quot;&gt; java:8&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;COPY&lt;/span&gt;&lt;span class=&quot;s&quot;&gt; build/libs/projects-0.1.0.jar .&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;CMD&lt;/span&gt;&lt;span class=&quot;s&quot;&gt; [ &quot;java&quot;, &quot;-jar&quot;, &quot;projects-0.1.0.jar&quot; ]&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;This file pulls an image from &lt;code class=&quot;highlighter-rouge&quot;&gt;DockerHub&lt;/code&gt; and after that on run, executes a command that runs our built jar file. Running &lt;code class=&quot;highlighter-rouge&quot;&gt;docker build . -t sprin-app&lt;/code&gt; we acquiare an image called &lt;code class=&quot;highlighter-rouge&quot;&gt;spring-app:latest&lt;/code&gt;. Finally we can run our image by executing:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;docker run &lt;span class=&quot;nt&quot;&gt;-p&lt;/span&gt; 8080:8080 spring-app:latest
+
+  &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;   ____          _            __ _ _
+ /&lt;span class=&quot;se&quot;&gt;\\&lt;/span&gt; / ___&lt;span class=&quot;s1&quot;&gt;'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '&lt;/span&gt;_ | &lt;span class=&quot;s1&quot;&gt;'_| | '&lt;/span&gt;_ &lt;span class=&quot;se&quot;&gt;\/&lt;/span&gt; _&lt;span class=&quot;sb&quot;&gt;`&lt;/span&gt; | &lt;span class=&quot;se&quot;&gt;\ \ \ \&lt;/span&gt;
+ &lt;span class=&quot;se&quot;&gt;\\&lt;/span&gt;/  ___&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;| |_&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;| | | | | &lt;span class=&quot;o&quot;&gt;||&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;_| |  &lt;span class=&quot;o&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+  &lt;span class=&quot;s1&quot;&gt;'  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.0.3.RELEASE)
+
+2018-08-16 19:17:37.543  INFO 1 --- [           main] app.App                                  : Starting App on 23bbd1a4d2f9 with PID 1 (/projects-0.1.0.jar started by root in /)
+2018-08-16 19:17:37.551  INFO 1 --- [           main] app.App                                  : No active profile set, falling back to default profiles: default
+...
+... // I left out some lines here
+...
+ Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2018-08-16 19:17:39.646  INFO 1 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2018-08-16 19:17:39.761  INFO 1 --- [           main] o.s.j.e.a.AnnotationMBeanExporter        : Registering beans for JMX exposure on startup
+2018-08-16 19:17:39.803  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2018-08-16 19:17:39.806  INFO 1 --- [           main] app.App                                  : Started App in 2.777 seconds (JVM running for 3.157)
+2018-08-16 19:17:43.079  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring FrameworkServlet '&lt;/span&gt;dispatcherServlet&lt;span class=&quot;s1&quot;&gt;'
+2018-08-16 19:17:43.079  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : FrameworkServlet '&lt;/span&gt;dispatcherServlet&lt;span class=&quot;s1&quot;&gt;': initialization started
+2018-08-16 19:17:43.092  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : FrameworkServlet '&lt;/span&gt;dispatcherServlet&lt;span class=&quot;s1&quot;&gt;': initialization completed in 13 ms
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;We mapped the inner port 8080 to our 8080 port outside. Now we can reach our app on &lt;code class=&quot;highlighter-rouge&quot;&gt;localhost:8080&lt;/code&gt; as well as before.&lt;/p&gt;
+
+&lt;p&gt;You can find the final app &lt;a href=&quot;https://github.com/qbeer/spring-basic&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;regards-alex&quot;&gt;@Regards, Alex&lt;/h2&gt;</content><author><name>alexolar</name></author><category term="blog" /><category term="backend" /><category term="java" /><category term="spring" /><category term="rest" /><summary type="html">Spring</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/images/book-stack.png" /></entry><entry><title type="html">List of 50 books for the upcoming year</title><link href="http://localhost:4000/list-of-50-books/" rel="alternate" type="text/html" title="List of 50 books for the upcoming year" /><published>2018-08-13T16:00:00+02:00</published><updated>2018-08-13T16:00:00+02:00</updated><id>http://localhost:4000/list-of-50-books</id><content type="html" xml:base="http://localhost:4000/list-of-50-books/">&lt;h1 id=&quot;book-list---the-great-50&quot;&gt;Book list - The Great 50&lt;/h1&gt;
 
 &lt;h2 id=&quot;intro&quot;&gt;Intro&lt;/h2&gt;
 
@@ -10,8 +183,10 @@
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.typescriptlang.org/docs/home.html&quot;&gt;TypeScript docs&lt;/a&gt;&lt;/p&gt;
   &lt;/li&gt;
-  &lt;li&gt;
-    &lt;p&gt;&lt;a href=&quot;http://www.deeplearningbook.org/&quot;&gt;Deep Learning Course - MIT&lt;/a&gt;&lt;/p&gt;
+  &lt;li&gt;&lt;a href=&quot;http://www.deeplearningbook.org/&quot;&gt;Deep Learning Course - MIT&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;started&lt;/li&gt;
+    &lt;/ul&gt;
   &lt;/li&gt;
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/19063.The_Book_Thief?from_search=true&quot;&gt;Markus Zusak - The Book Thief&lt;/a&gt;&lt;/p&gt;
@@ -25,8 +200,10 @@
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/37903770-norse-mythology?ac=1&amp;amp;from_search=true&quot;&gt;Neil Gaiman - Norse mythology&lt;/a&gt;&lt;/p&gt;
   &lt;/li&gt;
-  &lt;li&gt;
-    &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/3735293-clean-code?ac=1&amp;amp;from_search=true&quot;&gt;Robert C. Martin - Clean Code&lt;/a&gt;&lt;/p&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/3735293-clean-code?ac=1&amp;amp;from_search=true&quot;&gt;Robert C. Martin - Clean Code&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;started, finally need to dig deep in second and third part of it&lt;/li&gt;
+    &lt;/ul&gt;
   &lt;/li&gt;
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/95265.Practice_in_Christianity?from_search=true&quot;&gt;Soren Kierkegaard - Practice in Christianity&lt;/a&gt;&lt;/p&gt;
@@ -34,13 +211,29 @@
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/4667024-the-help?ac=1&amp;amp;from_search=true&quot;&gt;Kathryn Stockett - The Help&lt;/a&gt;&lt;/p&gt;
   &lt;/li&gt;
-  &lt;li&gt;
-    &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/40874325-the-shack?from_search=true&quot;&gt;William Paul Young - The Shack&lt;/a&gt;&lt;/p&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/40874325-the-shack?from_search=true&quot;&gt;William Paul Young - The Shack&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;already read, the task is to reread&lt;/li&gt;
+    &lt;/ul&gt;
   &lt;/li&gt;
   &lt;li&gt;
     &lt;p&gt;&lt;a href=&quot;https://www.goodreads.com/book/show/30038905-learn-better?ac=1&amp;amp;from_search=true&quot;&gt;Ulrich Boser - Learn Better&lt;/a&gt;&lt;/p&gt;
   &lt;/li&gt;
-&lt;/ol&gt;</content><author><name>alexolar</name></author><category term="blog" /><category term="books" /><category term="goal" /><category term="reading" /><category term="fun" /><summary type="html">Book list - The Great 50</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/images/make-event-web-about.png" /></entry><entry><title type="html">MakeEvents App with NodeJS backend and an Angular frontend</title><link href="http://localhost:4000/my-make-events-app/" rel="alternate" type="text/html" title="MakeEvents App with NodeJS backend and an Angular frontend" /><published>2018-08-10T10:00:00+02:00</published><updated>2018-08-10T10:00:00+02:00</updated><id>http://localhost:4000/my-make-events-app</id><content type="html" xml:base="http://localhost:4000/my-make-events-app/">&lt;h1 id=&quot;makeevents&quot;&gt;MakeEvents&lt;/h1&gt;
+  &lt;li&gt;
+    &lt;p&gt;&lt;a href=&quot;https://quran.com/?local=en&quot;&gt;Quaran&lt;/a&gt;&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://docs.spring.io/spring-boot/docs/2.0.4.RELEASE/reference/pdf/spring-boot-reference.pdf&quot;&gt;Spring Boot Manual&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;started&lt;/li&gt;
+      &lt;li&gt;resources:
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;https://start.spring.io/&quot;&gt;Spring Porject Generator \w dependencies&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://guides.gradle.org/building-java-applications/&quot;&gt;Gradle - Building JAVA Applications&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;</content><author><name>alexolar</name></author><category term="blog" /><category term="books" /><category term="goal" /><category term="reading" /><category term="fun" /><summary type="html">Book list - The Great 50</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/images/book-stack.png" /></entry><entry><title type="html">MakeEvents App with NodeJS backend and an Angular frontend</title><link href="http://localhost:4000/my-make-events-app/" rel="alternate" type="text/html" title="MakeEvents App with NodeJS backend and an Angular frontend" /><published>2018-08-10T10:00:00+02:00</published><updated>2018-08-10T10:00:00+02:00</updated><id>http://localhost:4000/my-make-events-app</id><content type="html" xml:base="http://localhost:4000/my-make-events-app/">&lt;h1 id=&quot;makeevents&quot;&gt;MakeEvents&lt;/h1&gt;
 
 &lt;h3 id=&quot;about-the-app&quot;&gt;About the app&lt;/h3&gt;
 
