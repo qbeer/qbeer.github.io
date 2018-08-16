@@ -2,13 +2,14 @@
 title: "Building a Spring Boot application using Java"
 layout: post
 date: 2018-08-16 21:00
-image: /assets/images/book-stack.png
+image: /assets/images/spring-boot.png
 headerImage: true
 tag:
 - backend
 - java
 - spring
 - rest
+- docker
 star: true
 category: blog
 author: alexolar
