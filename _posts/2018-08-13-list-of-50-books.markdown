@@ -2,7 +2,7 @@
 title: "List of 50 books for the upcoming year"
 layout: post
 date: 2018-08-13 16:00
-image: /assets/images/make-event-web-about.png
+image: /assets/images/book-stack.png
 headerImage: true
 tag:
 - books
@@ -52,3 +52,7 @@ I am trying to get through these books in the upcoming year. It was intended to 
 
 13. [Spring Boot Manual](https://docs.spring.io/spring-boot/docs/2.0.4.RELEASE/reference/pdf/spring-boot-reference.pdf)
     * started
+    * resources:
+        * [Spring Porject Generator \w dependencies](https://start.spring.io/)
+  
+14. [Gradle - Building JAVA Applications](https://guides.gradle.org/building-java-applications/)
