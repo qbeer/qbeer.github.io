@@ -2,7 +2,7 @@
 title: "Building a Spring Boot application using Java"
 layout: post
 date: 2018-08-16 21:00
-image: /assets/images/spring-boot.png
+image: /assets/images/spring-boot.jpg
 headerImage: true
 tag:
 - backend
