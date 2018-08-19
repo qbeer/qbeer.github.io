@@ -1,8 +1,8 @@
 ---
-title: "Building a Spring Boot application using Java"
+title: Building a Spring Boot application using Java
 layout: post
 date: 2018-08-16 21:00
-image: /assets/images/spring-boot.jpg
+image: "/assets/images/spring-boot.jpg"
 headerImage: true
 tag:
 - backend
@@ -18,7 +18,7 @@ description: Basics of building a Spring Boot application with Gradle
 
 # Spring
 
-Using Gradle it is pretty easy to start a new project. I am using `Gradle 4.9` and `Java 10` by default and `IntellIJ IDEA` for editing. I am using the command line to run basic commands for initialization.
+Using Gradle it is pretty easy to start a new project. I am using `Gradle 4.9` and `Java 10` by default and `IntelliJ IDEA` for editing. I am using the command line to run basic commands for initialization.
 
 ```bash
 gradle init --type java-application
@@ -94,9 +94,9 @@ repositories {
 rootProject.name = 'spring-boot-basic'
 ```
 
-The Spring framework provides support for creating a lot of Java files that enables the developer to focus on building the business logic instead of creating boiler plate code. With annotations on simple POJOs one can acquire a much more flexible and way more elaborate code.
+The Spring framework provides support for creating a lot of Java files that enables the developer to focus on building the business logic instead of creating boilerplate code. With annotations on simple POJOs, one can acquire a much more flexible and way more elaborate code.
 
-Moving on to the `App.java` file we should set up a `@SpringBootApplication`. This annotation provides support to set up a `Tomcat` server running on port `8080` by default. In order to be able to run the application we should create an `app` package inside `src/main/java` because otherwise the framwork fails to detect our app.
+Moving on to the `App.java` file we should set up a `@SpringBootApplication`. This annotation provides support to set up a `Tomcat` server running on port `8080` by default. In order to be able to run the application, we should create an `app` package inside `src/main/java` because otherwise, the framework fails to detect our app.
 
 ```java
 /*
@@ -118,7 +118,7 @@ public class App {
 }
 ```
 
-Let's move on with defineing endpoint for serving static `html` content from a folder with `css` and `js` files. For this, I downloaded a project from a public site hosting basic templates [here](https://www.html5webtemplates.co.uk/downloads/Elements.zip). Copying the content inside the `src/main/resources/static` folder of our apllication we can easilly serve static content with our Spring App. Folder structure should look like this:
+Let's move on with defining an endpoint for serving static `HTML` content from a folder with `CSS` and `js` files. For this, I downloaded a project from a public site hosting basic templates [here](https://www.html5webtemplates.co.uk/downloads/Elements.zip). Copying the content inside the `src/main/resources/static` folder of our application we can easily serve static content with our Spring App. Folder structure should look like this:
 
 ```bash
 .
@@ -156,7 +156,7 @@ I deleted the test folder after this step. By default, Spring uses the static fo
 alt="Spring static page" width="420" height="380" border="2" />
 </div>
 
-Basically that is it. When we finished this we can create a docker image with `Java` that runs our jar file. After `gradle bootRun` was executed a jar file was created in `build/libs` folder. Creating a `Docker` file:
+Basically, that is it. When we finished this we can create a docker image with `Java` that runs our jar file. After `gradle bootRun` was executed a jar file was created in `build/libs` folder. Creating a `Docker` file:
 
 ```docker
 FROM java:8
@@ -166,7 +166,7 @@ COPY build/libs/projects-0.1.0.jar .
 CMD [ "java", "-jar", "projects-0.1.0.jar" ]
 ```
 
-This file pulls an image from `DockerHub` and after that on run, executes a command that runs our built jar file. Running `docker build . -t sprin-app` we acquiare an image called `spring-app:latest`. Finally we can run our image by executing:
+This file pulls an image from `DockerHub` and after that on run, executes a command that runs our built jar file. Running `docker build . -t spring-app` we acquire an image called `spring-app:latest`. Finally, we can run our image by executing:
 
 ```bash
 docker run -p 8080:8080 spring-app:latest

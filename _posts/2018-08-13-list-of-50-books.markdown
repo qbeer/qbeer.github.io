@@ -1,8 +1,8 @@
 ---
-title: "List of 50 books for the upcoming year"
+title: List of 50 books for the upcoming year
 layout: post
 date: 2018-08-13 16:00
-image: /assets/images/book-stack.png
+image: "/assets/images/book-stack.png"
 headerImage: true
 tag:
 - books
@@ -37,7 +37,7 @@ I am trying to get through these books in the upcoming year. It was intended to 
 6. [Neil Gaiman - Norse mythology](https://www.goodreads.com/book/show/37903770-norse-mythology?ac=1&from_search=true)
 
 7. [Robert C. Martin - Clean Code](https://www.goodreads.com/book/show/3735293-clean-code?ac=1&from_search=true)
-    * started, finally need to dig deep in second and third part of it
+    * started, finally need to dig deep in the second and third part of it
 
 8. [Soren Kierkegaard - Practice in Christianity](https://www.goodreads.com/book/show/95265.Practice_in_Christianity?from_search=true)
 

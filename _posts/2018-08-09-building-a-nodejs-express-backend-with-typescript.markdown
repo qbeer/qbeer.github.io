@@ -1,8 +1,8 @@
 ---
-title: "Building a NodeJS express backend with TypeScript"
+title: Building a NodeJS express backend with TypeScript
 layout: post
 date: 2018-08-09 12:00
-image: /assets/images/typescript-express-nodejs.jpg
+image: "/assets/images/typescript-express-nodejs.jpg"
 headerImage: true
 tag:
 - nodejs
@@ -17,7 +17,7 @@ description: NodeJS backend with integrated Google Calendar, DOs and DON'Ts
 
 # NodeJS + Express + TypeScript
 
-Initially you'll need to execute some steps before you can actually start coding your own site. A backend application manipulates the data and executes commands by endpoint calling. This backend application will not be connected to a database. If you'd like to set up a DB connection in NodeJS I strongly recommend [TypeORM](https://github.com/typeorm/typeorm).
+Initially, you'll need to execute some steps before you can actually start coding your own site. A backend application manipulates the data and executes commands by endpoint call. This backend application will not be connected to a database. If you'd like to set up a DB connection in NodeJS I strongly recommend [TypeORM](https://github.com/typeorm/typeorm).
 
 Let's start with initializing an `npm` project.
 
@@ -33,7 +33,7 @@ Just press `ENTER` a few times and you will be set to start. Now you should only
 npm i --save typescript @types/node express @types/express ts-node
 ```
 
-`ts-node` is not required, it just makes life easier by not having to transpile and run your code manually but using it in order to automate that. Create a src directory and initialize a config file for our TypeScript project.
+`ts-node` is not required, it just makes life easier by not having to transpile and run your code manually but using it in order to automate that. Create a source directory and initialize a config file for our TypeScript project.
 
 ```bash
 mkdir src
@@ -70,7 +70,7 @@ src/
 2 directories, 2 files
 ```
 
-Since our app is going to integrate Google Calendar we need to create a service first that creates out token for verification. Without this token the application should not even start so it is a good strategy to start with this. Let's start coding! First of all create a `GoogleCalendarAuthService.ts` in the `services` folder.
+Since our app is going to integrate Google Calendar we need to create a service first that creates our token for verification. Without this token, the application should not even start so it is a good strategy to start with this. Let's start coding! First of all, create a `GoogleCalendarAuthService.ts` in the `services` folder.
 
 ```typescript
 import * as fs from "fs";
@@ -101,13 +101,13 @@ export class CalendarAuthService {
 }
 ```
 
-What the heck is this? You could ask, dear reader, but you will understand that in a minute. Just go first to [this](https://developers.google.com/calendar/quickstart/nodejs) site, execute the required commands. After aquiring the `credentials.json` file from Google's API site and running the `index.js` (set `SCOPE` there to calendar instead of calendar.readonly) to resolve the `token.json` file, you should upload these to your projects root folder. Now we should install some packages:
+What the heck is this? You could ask, dear reader, but you will understand that in a minute. Just go first to [this](https://developers.google.com/calendar/quickstart/nodejs) site, execute the required commands. After acquiring the `credentials.json` file from Google's API site and running the `index.js` (set `SCOPE` there to calendar instead of calendar.readonly) to resolve the `token.json` file, you should upload these to your projects root folder. Now we should install some packages:
 
 ```bash
 npm i --save googleapis google-auth-library util fs
 ```
 
-Let's dig into the code. We promisified the `readFile` method in order to be able to return back a client after the token was verified with the credentials as well. We return back an authorized client that can connenct to Google's calanedar API, read and write events there. Let's set up the server as well.
+Let's dig into the code. We promisified the `readFile` method in order to be able to return back a client after the token was verified with the credentials as well. We return back an authorized client that can connect to Google's calendar API, read and write events there. Let's set up the server as well.
 
 ```typescript
 import express from "express";
@@ -132,7 +132,7 @@ authService.authorizedClient().then((client: OAuth2Client) => {
 });
 ```
 
-After having acquired the client we can start our express server. Finally, we have an express application that can connect to Google's Calendar API. We should now set up the service for acquiring the data from the calandar that we connected to, building the `CalendarService.ts` after having defined an Event model (`Event.model.ts`):
+After having acquired the client we can start our express server. Finally, we have an express application that can connect to Google's Calendar API. We should now set up the service for acquiring the data from the calendar that we connected to, building the `CalendarService.ts` after having defined an Event model (`Event.model.ts`):
 
 ```typescript
 export class Event {
@@ -309,6 +309,6 @@ Let's set up the package.json file with the proper run script:
 ...
 ```
 
-So now in the terminal you can run `npm start` and your application should start listening on port `3000` and calling `localhost:3000/events` should return the evetns from your connected calendar. 
+So now in the terminal, you can run `npm start` and your application should start listening on port `3000` and calling `localhost:3000/events` should return the events from your connected calendar. 
 
 ## @Regards, Alex
