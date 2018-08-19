@@ -1,7 +1,7 @@
 ---
 title: "Started reading Effective Java (3rd edition) by Joshua Bloch"
 layout: post
-date: 2018-08-16 21:00
+date: 2018-08-19 12:00
 image: /assets/images/effective-java.jpg
 headerImage: true
 tag:
