@@ -60,7 +60,8 @@ I am trying to get through these books in the upcoming year. It was intended to 
 15. [Joshua Bloch - Effective Java 3rd edition](https://www.amazon.com/Effective-Java-3rd-Joshua-Bloch/dp/0134685997)
     * started with [Github repo](https://github.com/qbeer/EffectiveJava.git)
 
-16. [Titmothy Keller - A tékozló Isten](http://www.harmat.hu/a-tekozlo-isten/)
+16. [Timothy Keller - A tékozló Isten](http://www.harmat.hu/a-tekozlo-isten/)
+    * started :)
 
 17. [F.B.Hole - Zsidókhoz írt levél, Jakab levele, Péter első levele, Péter második levele magyarázata](https://rukkola.hu/konyvek/104185-zsidokhoz_irt_level_jakab_levele_peter_elso_levele_peter_masodik_level)
     * Jakab levele elkezdve
@@ -72,3 +73,6 @@ I am trying to get through these books in the upcoming year. It was intended to 
     * read only one short story so far
 
 20. [John Lennox - Did science buried God?](https://www.amazon.com/Gods-Undertaker-Has-Science-Buried/dp/0745953719)
+    * already started but it is a bit boring :(
+
+21. []
