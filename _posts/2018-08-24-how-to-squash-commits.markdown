@@ -88,7 +88,7 @@ pick a5f4a0d added cat-file
 # Note that empty commits are commented out
 ```
 
-Update each `pick` statement to `s` or `squash` in order to squash those into one commit. Make sure to leave out one of these commits and let it have the value `pick`.
+* Update each `pick` statement to `s` or `squash` in order to squash those into one commit. Make sure to leave out one of these commits and let it have the value `pick`.
 
 ```bash
 pick f7f3f6d changed my name a bit
@@ -114,7 +114,7 @@ s a5f4a0d added cat-file
 # Note that empty commits are commented out
 ```
 
-Save and exit your editor. I use ubuntu, so by default `nano` pops up in my terminal window.
+* Save and exit your editor. I use ubuntu, so by default `nano` pops up in my terminal window.
 
 4. After this you will need to edit the commit message. I usually comment out everything (`#`) and just leave a message insige that reperesent what the point of the branching was, e.g.: implementing feature-X or something like that. Save and exit.
 
