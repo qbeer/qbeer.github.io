@@ -75,4 +75,4 @@ I am trying to get through these books in the upcoming year. It was intended to 
 20. [John Lennox - Did science buried God?](https://www.amazon.com/Gods-Undertaker-Has-Science-Buried/dp/0745953719)
     * already started but it is a bit boring :(
 
-21. []
+21. [Gary Chapman - Az öt szeretetnyelv](http://www.harmat.hu/uzlet/az-5-szeretetnyelv-egymasra-hangolva-2/?gclid=EAIaIQobChMIocTrqdeI3QIViPdRCh2EVQVHEAAYASAAEgL52fD_BwE)
