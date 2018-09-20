@@ -5,41 +5,35 @@ layout: page
 ![Profile Image]({{ site.url }}/{{ site.picture }})
 
 ---
+I was born on 06/06/'96, due to this my favorite number is 666 which most probably means Nero cesar due to the savage behaviour towards Christians encoded by Paul. That's a little fun fact to start with...
 
-<p>
-	I've been born on 06/06/'96, due to this my favorite number is 666 which most probably means Nero cesar due to the savage behaviour towards Christians encoded by Paul. That's a little fun fact to start with...
-</p>
-
-<p>
-	I love learning, that's why I become a physicist and that's why I will most probably not work in Physics in my entire life. I am now a juniour developer at a fun company in Budapest, Hungary. I love travelling, reading books and learning new things. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
-</p>
+I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I am now a juniour developer at a fun company in Budapest, Hungary. I love travelling, reading books, coding, studying different cultures, religions and my own as well. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
 
 > However bad life may seem, while there is life there is hope and only death have none. (Theocritus)
 
-Although this quote was the motto of the late Stephing Hawking as well.
+The first part of this quote was the motto of Stephen Hawking, on of the greatest physicist of all, who have passed away recently.
 
 > What good is it for someone to gain the whole world, yet forfeit their soul? (Mark 8, 36)
 
-And this verse from the Bible has accompanied me since I first read it.
+This verse from the Bible has accompanied me since I first read it.
 
-<p>
- That was  it in short, you can find my skills stated here. However, I think that I have a very unique skill set, that is obviously not stated here and I have shortcomings in every field that I am interested in as well. But who doesn't? :)
-</p>
+That's it about me in short, you can find my skills stated here. However, I think that I have a very unique skill set, and there are parts of it which are obviously not stated here. However, I have shortcomings in every field that I am interested in as well. But who doesn't? :)
 
-<h2>Skills</h2>
+### Skills
+---
 
-<ul class="skill-list">
-	<li>HTML + CSS</li>
-	<li>Responsive (Mobile First)</li>
-	<li>Javascript, TypeScript (Design Patterns, Testing)</li>
-	<li>NodeJS</li>
-	<li>Angular</li>
-	<li>JAVA</li>
-	<li>Git</li>
-	<li>MySQL - MongoDB</li>
-	<li>Scrum and Kanban, Agile development</li>
-	<li>Docker, CI, GitLab, etc.</li>
-</ul>
+* HTML + CSS
+* Responsive design (Mobile First)
+* Javascript, TypeScript (Design Patterns, * Testing)
+* NodeJS
+* Angular (from v5) + NgRX and RxJS
+* Java
+* Git
+* MySQL - MongoDB
+* Scrum and Kanban, Agile development
+* Docker, CI, GitLab
+* Scientific Python
+---
 
 <h2>Projects</h2>
 
