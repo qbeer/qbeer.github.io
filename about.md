@@ -33,6 +33,8 @@ That's it about me in short, you can find my skills stated here. However, I thin
 * Scrum and Kanban, Agile development
 * Docker, CI, GitLab
 * Scientific Python
+* modern C++
+
 ---
 
 <h2>Projects</h2>
