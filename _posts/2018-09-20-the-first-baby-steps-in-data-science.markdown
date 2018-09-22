@@ -2,7 +2,7 @@
 title: The first baby-steps in data scince
 layout: post
 date: 2018-09-20 20:00
-image: "/assets/images/"
+image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
 - datascience
