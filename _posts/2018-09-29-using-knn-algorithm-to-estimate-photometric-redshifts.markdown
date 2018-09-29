@@ -1,7 +1,7 @@
 ---
 title: Using KNN algorithm to estimate photometric redshifts
 layout: post
-date: 2018-09-20 20:00
+date: 2018-09-29 18:00
 image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
