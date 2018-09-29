@@ -2,7 +2,7 @@
 title: The first baby-steps in data scince
 layout: post
 date: 2018-09-20 20:00
-image: "/assets/images/dslogo.png"
+image: "/assets/images/20180920/dslogo.png"
 headerImage: true
 tag:
 - datascience
@@ -13,7 +13,7 @@ tag:
 star: true
 category: blog
 author: alexolar
-description: How to squash git commits properly, the easiest and cleanest way in my experience so far
+description: Clustering algortihms using the skLearn package. Implementation in Python, lab exercise.
 ---
 
 
@@ -100,15 +100,15 @@ createPlots(origin, 'Origin')
 ```
 
 
-![png](/assets/images/output_5_0.png)
+![png](/assets/images/20180920/output_5_0.png)
 
 
 
-![png](/assets/images/output_5_1.png)
+![png](/assets/images/20180920/output_5_1.png)
 
 
 
-![png](/assets/images/output_5_2.png)
+![png](/assets/images/20180920/output_5_2.png)
 
 
 * ## The first and second and first and third PCA components differentiate on gender only and nothing else. Other labels and configurations don't provide meaningful data.
@@ -146,15 +146,15 @@ createPlots(origin, 'Origin')
 ```
 
 
-![png](/assets/images/output_9_0.png)
+![png](/assets/images/20180920/output_9_0.png)
 
 
 
-![png](/assets/images/output_9_1.png)
+![png](/assets/images/20180920/output_9_1.png)
 
 
 
-![png](/assets/images/output_9_2.png)
+![png](/assets/images/20180920/output_9_2.png)
 
 
 ### TSNE not accurately, but visibly differentiates on gender comparing all components but there is no separation for anything else.
@@ -187,15 +187,15 @@ tsne_with_random_seed(data, 0, 2)
 ```
 
 
-![png](/assets/images/output_11_0.png)
+![png](/assets/images/20180920/output_11_0.png)
 
 
 
-![png](/assets/images/output_11_1.png)
+![png](/assets/images/20180920/output_11_1.png)
 
 
 
-![png](/assets/images/output_11_2.png)
+![png](/assets/images/20180920/output_11_2.png)
 
 
 
@@ -204,15 +204,15 @@ tsne_with_random_seed(data, 1, 2)
 ```
 
 
-![png](/assets/images/output_12_0.png)
+![png](/assets/images/20180920/output_12_0.png)
 
 
 
-![png](/assets/images/output_12_1.png)
+![png](/assets/images/20180920/output_12_1.png)
 
 
 
-![png](/assets/images/output_12_2.png)
+![png](/assets/images/20180920/output_12_2.png)
 
 
 
@@ -221,15 +221,15 @@ tsne_with_random_seed(data, 2, 2)
 ```
 
 
-![png](/assets/images/output_13_0.png)
+![png](/assets/images/20180920/output_13_0.png)
 
 
 
-![png](/assets/images/output_13_1.png)
+![png](/assets/images/20180920/output_13_1.png)
 
 
 
-![png](/assets/images/output_13_2.png)
+![png](/assets/images/20180920/output_13_2.png)
 
 
 
@@ -238,15 +238,15 @@ tsne_with_random_seed(data, 0, 3)
 ```
 
 
-![png](/assets/images/output_14_0.png)
+![png](/assets/images/20180920/output_14_0.png)
 
 
 
-![png](/assets/images/output_14_1.png)
+![png](/assets/images/20180920/output_14_1.png)
 
 
 
-![png](/assets/images/output_14_2.png)
+![png](/assets/images/20180920/output_14_2.png)
 
 
 
@@ -255,15 +255,15 @@ tsne_with_random_seed(data, 1, 3)
 ```
 
 
-![png](/assets/images/output_15_0.png)
+![png](/assets/images/20180920/output_15_0.png)
 
 
 
-![png](/assets/images/output_15_1.png)
+![png](/assets/images/20180920/output_15_1.png)
 
 
 
-![png](/assets/images/output_15_2.png)
+![png](/assets/images/20180920/output_15_2.png)
 
 
 
@@ -272,15 +272,15 @@ tsne_with_random_seed(data, 2, 3)
 ```
 
 
-![png](/assets/images/output_16_0.png)
+![png](/assets/images/20180920/output_16_0.png)
 
 
 
-![png](/assets/images/output_16_1.png)
+![png](/assets/images/20180920/output_16_1.png)
 
 
 
-![png](/assets/images/output_16_2.png)
+![png](/assets/images/20180920/output_16_2.png)
 
 
 * ## TSNE clearly separetes for gender for each component pair but not for anything else. Using more components this separation is maintained but gets more blurred, new clusters do not emerge.
@@ -328,15 +328,15 @@ kmeans_plot(2, data)
 ```
 
 
-![png](/assets/images/output_20_0.png)
+![png](/assets/images/20180920/output_20_0.png)
 
 
 
-![png](/assets/images/output_20_1.png)
+![png](/assets/images/20180920/output_20_1.png)
 
 
 
-![png](/assets/images/output_20_2.png)
+![png](/assets/images/20180920/output_20_2.png)
 
 
 
@@ -345,15 +345,15 @@ kmeans_plot(2, TSNE(n_components=2).fit_transform(data))
 ```
 
 
-![png](/assets/images/output_21_0.png)
+![png](/assets/images/20180920/output_21_0.png)
 
 
 
-![png](/assets/images/output_21_1.png)
+![png](/assets/images/20180920/output_21_1.png)
 
 
 
-![png](/assets/images/output_21_2.png)
+![png](/assets/images/20180920/output_21_2.png)
 
 
 
@@ -362,15 +362,15 @@ kmeans_plot(3, data)
 ```
 
 
-![png](/assets/images/output_22_0.png)
+![png](/assets/images/20180920/output_22_0.png)
 
 
 
-![png](/assets/images/output_22_1.png)
+![png](/assets/images/20180920/output_22_1.png)
 
 
 
-![png](/assets/images/output_22_2.png)
+![png](/assets/images/20180920/output_22_2.png)
 
 
 
@@ -379,15 +379,15 @@ kmeans_plot(4, data)
 ```
 
 
-![png](/assets/images/output_23_0.png)
+![png](/assets/images/20180920/output_23_0.png)
 
 
 
-![png](/assets/images/output_23_1.png)
+![png](/assets/images/20180920/output_23_1.png)
 
 
 
-![png](/assets/images/output_23_2.png)
+![png](/assets/images/20180920/output_23_2.png)
 
 
 * ## Clear separation on gender, with more clusters new clusters emerge within males (males - black lines on dots) but there is not clustering amongst females. This might suggest different male sizes but maybe nothing, it os not very descriptive.
@@ -416,15 +416,15 @@ dendogram(hurricane, data, desc='Hurricane')
 ```
 
 
-![png](/assets/images/output_27_0.png)
+![png](/assets/images/20180920/output_27_0.png)
 
 
 
-![png](/assets/images/output_27_1.png)
+![png](/assets/images/20180920/output_27_1.png)
 
 
 
-![png](/assets/images/output_27_2.png)
+![png](/assets/images/20180920/output_27_2.png)
 
 
 
@@ -435,15 +435,15 @@ dendogram(hurricane, data, 'centroid', 'Hurricane')
 ```
 
 
-![png](/assets/images/output_28_0.png)
+![png](/assets/images/20180920/output_28_0.png)
 
 
 
-![png](/assets/images/output_28_1.png)
+![png](/assets/images/20180920/output_28_1.png)
 
 
 
-![png](/assets/images/output_28_2.png)
+![png](/assets/images/20180920/output_28_2.png)
 
 
 * ## There is no separation for origin or hurricane as well as in the previous cases. In gender with 'ward' method which clusters on nearest distance (almost as kNN) and with 'centroid' almost the same results are acquired: separation on sex is clear and evident.
