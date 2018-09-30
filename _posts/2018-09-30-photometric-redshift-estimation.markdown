@@ -11,7 +11,8 @@ tag:
 - sklearn
 - astronomy
 star: true
-category: blog
+category: project
+projects: true
 author: alexolar
 description: Using naive implementations as well as the skLearn package I attempt to estimate the photometric redshift of galaxies.
 ---
