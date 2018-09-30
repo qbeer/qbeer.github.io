@@ -1,7 +1,7 @@
 ---
 title: Photometric redshift estimation
 layout: post
-date: 2018-09-29 18:00
+date: 2018-09-30 13:00
 image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
