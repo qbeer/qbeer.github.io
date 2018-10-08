@@ -1,5 +1,5 @@
 ---
-title: Photometric redshift estimation
+title: Photometric redshift estimation 1.
 layout: post
 date: 2018-09-30 13:00
 image: "/assets/images/dslogo.png"
