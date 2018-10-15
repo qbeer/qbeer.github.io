@@ -44,7 +44,7 @@ description: Using data from a science article I tried to predict and classify c
 
 5, Sklearn
 - (A), Fit a logistic regression using scikit-learn to cancer/normal binary labels using protein levels as inputs
-- (B), Compare the coefficient with the statsmodels /assets/images/20181014/output, are they the same? If not why not?
+- (B), Compare the coefficient with the statsmodels output, are they the same? If not why not?
 - (C), Fit logistic regression using sklearn to cancer/normal binary labels using protein levels as inputs using 5 fold cross-validation, Calculate the mean and the std of AUC values for the 5 folds, and plot the 5 ROC curves on the same plot.
 - (D),  Fit linear discriminant analysis using sklearn to cancer/normal binary labels using protein levels as inputs using 5 fold cross-validation, Calculate the mean and the std of AUC values for the 5 folds, and plot the 5 ROC curves on the same plot. Is it better than logistic regression?
 - (E), Fit a logistic regression using scikit-learn to the multi class problem with a different class for each cancer type and one for normals. Evaluate predictions with the confusion matrix, interpret the result matrix.
@@ -55,6 +55,7 @@ description: Using data from a science article I tried to predict and classify c
 ```python
 %pylab inline
 import pandas as pd
+from sklearn import metrics as ms
 ```
 
     Populating the interactive namespace from numpy and matplotlib
@@ -144,7 +145,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Logistic model on binary cancer -> healthy or not
 logistic_model = sm.Logit(y_train, X_train)
 # basinhopping seems to be the best option
-results = logistic_model.fit(method='basinhopping', full_/assets/images/20181014/output=True, disp=False)
+results = logistic_model.fit(method='basinhopping', full_output=True, disp=False)
 ```
 
 
@@ -158,53 +159,53 @@ print(results.summary())
     Dep. Variable:                      y   No. Observations:                 1442
     Model:                          Logit   Df Residuals:                     1402
     Method:                           MLE   Df Model:                           39
-    Date:                Sun, 14 Oct 2018   Pseudo R-squ.:                  0.5260
-    Time:                        16:16:13   Log-Likelihood:                -469.52
+    Date:                Mon, 15 Oct 2018   Pseudo R-squ.:                  0.5260
+    Time:                        21:42:46   Log-Likelihood:                -469.52
     converged:                       True   LL-Null:                       -990.62
-                                            LLR p-value:                3.343e-193
+                                            LLR p-value:                3.346e-193
     ==============================================================================
                      coef    std err          z      P>|z|      [0.025      0.975]
     ------------------------------------------------------------------------------
-    const          0.6179      1.130      0.547      0.584      -1.596       2.832
-    x1            -3.5648      2.072     -1.720      0.085      -7.626       0.497
-    x2            -5.1758      7.442     -0.696      0.487     -19.761       9.409
-    x3             8.4626      8.132      1.041      0.298      -7.476      24.401
-    x4         -1072.2033    869.301     -1.233      0.217   -2776.002     631.596
-    x5           133.7899    535.807      0.250      0.803    -916.373    1183.953
-    x6         -2660.6347    717.613     -3.708      0.000   -4067.130   -1254.140
-    x7           715.0622   1090.299      0.656      0.512   -1421.885    2852.009
-    x8           -16.5196      5.908     -2.796      0.005     -28.098      -4.941
-    x9           -17.6961      7.773     -2.277      0.023     -32.931      -2.461
-    x10           60.0308   2.69e+04      0.002      0.998   -5.27e+04    5.29e+04
-    x11           33.6418     11.386      2.955      0.003      11.325      55.959
-    x12          678.4214    153.279      4.426      0.000     377.999     978.843
-    x13          -25.4510     13.958     -1.823      0.068     -52.808       1.906
-    x14          164.9013   2126.032      0.078      0.938   -4002.044    4331.847
-    x15          -14.5937     36.676     -0.398      0.691     -86.477      57.290
-    x16          -28.3794    2.1e+04     -0.001      0.999   -4.11e+04     4.1e+04
-    x17           -4.0994      3.047     -1.345      0.179     -10.072       1.874
-    x18          -92.3439    108.150     -0.854      0.393    -304.313     119.626
-    x19        -2647.4581    492.010     -5.381      0.000   -3611.780   -1683.136
-    x20          118.5085    268.786      0.441      0.659    -408.302     645.319
-    x21           13.7558      3.925      3.504      0.000       6.062      21.450
-    x22           -0.0878      0.648     -0.135      0.892      -1.359       1.183
-    x23         -146.6598    675.122     -0.217      0.828   -1469.874    1176.554
-    x24          -17.4008     11.097     -1.568      0.117     -39.150       4.349
-    x25        -1012.8077    331.946     -3.051      0.002   -1663.410    -362.205
-    x26         1863.6624    586.686      3.177      0.001     713.779    3013.546
-    x27          -76.7920   1.09e+04     -0.007      0.994   -2.15e+04    2.13e+04
-    x28           -3.6174      0.751     -4.818      0.000      -5.089      -2.146
-    x29            1.2690      2.398      0.529      0.597      -3.431       5.969
-    x30           -4.7910      0.712     -6.731      0.000      -6.186      -3.396
-    x31           46.2570      8.806      5.253      0.000      28.998      63.516
-    x32            5.9591      3.099      1.923      0.054      -0.115      12.033
-    x33         -240.5185    129.526     -1.857      0.063    -494.385      13.348
-    x34           -7.3954      5.868     -1.260      0.208     -18.896       4.105
-    x35           15.0890      5.857      2.576      0.010       3.610      26.568
-    x36          533.9580    361.203      1.478      0.139    -173.987    1241.903
-    x37            0.1667      1.495      0.112      0.911      -2.763       3.097
-    x38           -2.8206      0.910     -3.100      0.002      -4.604      -1.037
-    x39            4.1492      1.066      3.891      0.000       2.059       6.239
+    const          0.6000      1.131      0.530      0.596      -1.618       2.818
+    x1            -3.5770      2.088     -1.713      0.087      -7.670       0.516
+    x2            -5.3194      7.453     -0.714      0.475     -19.928       9.289
+    x3             8.2998      8.143      1.019      0.308      -7.660      24.259
+    x4         -1073.4014    871.421     -1.232      0.218   -2781.355     634.552
+    x5           135.4893    536.920      0.252      0.801    -916.855    1187.833
+    x6         -2660.3710    716.920     -3.711      0.000   -4065.508   -1255.234
+    x7           717.5979   1090.987      0.658      0.511   -1420.697    2855.892
+    x8           -16.3977      5.892     -2.783      0.005     -27.947      -4.849
+    x9           -17.9177      7.834     -2.287      0.022     -33.271      -2.564
+    x10           60.2152    2.7e+04      0.002      0.998   -5.28e+04    5.29e+04
+    x11           34.0421     11.405      2.985      0.003      11.688      56.396
+    x12          678.2362    153.364      4.422      0.000     377.648     978.824
+    x13          -27.2716     14.017     -1.946      0.052     -54.745       0.201
+    x14          163.1523   2113.828      0.077      0.938   -3979.874    4306.179
+    x15          -14.8799     36.669     -0.406      0.685     -86.750      56.990
+    x16          -29.5278    2.1e+04     -0.001      0.999   -4.12e+04    4.11e+04
+    x17           -4.1072      3.054     -1.345      0.179     -10.094       1.879
+    x18          -86.3493    107.532     -0.803      0.422    -297.107     124.409
+    x19        -2646.5090    490.893     -5.391      0.000   -3608.641   -1684.376
+    x20          109.3728    268.396      0.408      0.684    -416.675     635.420
+    x21           13.7720      3.926      3.508      0.000       6.076      21.468
+    x22           -0.0812      0.650     -0.125      0.901      -1.354       1.192
+    x23         -146.5316    675.869     -0.217      0.828   -1471.211    1178.148
+    x24          -16.7786     11.043     -1.519      0.129     -38.423       4.866
+    x25        -1014.3083    332.890     -3.047      0.002   -1666.761    -361.855
+    x26         1859.2179    587.054      3.167      0.002     708.613    3009.823
+    x27          -71.5914   1.09e+04     -0.007      0.995   -2.15e+04    2.14e+04
+    x28           -3.6120      0.752     -4.804      0.000      -5.086      -2.138
+    x29            1.2209      2.400      0.509      0.611      -3.483       5.924
+    x30           -4.7926      0.713     -6.723      0.000      -6.190      -3.395
+    x31           47.3033      8.832      5.356      0.000      29.993      64.614
+    x32            6.0481      3.123      1.936      0.053      -0.074      12.170
+    x33         -242.2809    129.592     -1.870      0.062    -496.277      11.715
+    x34           -7.7019      5.879     -1.310      0.190     -19.225       3.821
+    x35           15.2673      5.866      2.602      0.009       3.769      26.765
+    x36          532.4986    362.637      1.468      0.142    -178.256    1243.253
+    x37            0.1656      1.496      0.111      0.912      -2.767       3.098
+    x38           -2.8102      0.912     -3.083      0.002      -4.597      -1.023
+    x39            4.1496      1.068      3.887      0.000       2.057       6.242
     ==============================================================================
 
 
@@ -215,27 +216,23 @@ logloss = -logistic_model.loglike(results.params)
 print("Logloss :", logloss)
 ```
 
-    Logloss : 469.52120980811753
+    Logloss : 469.52213049392526
 
 
 
 ```python
 train_prediction = results.predict(X_test)
-pred = np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))
+pred = train_prediction
 truth = y_test
 ```
 
 
 ```python
-from sklearn import metrics as ms
+print("Accuracy %.1f%%" % 
+      (100.*ms.accuracy_score(truth, np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction))))))
 ```
 
-
-```python
-print("Accuracy : %.1f%%" % (100.*ms.accuracy_score(truth, pred)))
-```
-
-    Accuracy : 84.2%
+    Accuracy 84.2%
 
 
 
@@ -258,7 +255,7 @@ plt.show()
 ```
 
 
-![png](/assets/images/20181014/output_17_0.png)
+![png](/assets/images/20181014/output_16_0.png)
 
 
 ## 3. Hepatocellular carcinoma
@@ -278,7 +275,7 @@ plvls = plvls.dropna(axis='rows')
 
 # concat dataframes
 df = plvls
-cancers = np.array(list(map(lambda x: 1 if x=="Lung" else 0, df['Tumor type'].values)))
+cancers = np.array(list(map(lambda x: 1 if x=="Liver" else 0, df['Tumor type'].values)))
 plevels = normalize(df.values[:,1:])
 ```
 
@@ -294,7 +291,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Logistic model on binary cancer -> healthy or not
 logistic_model = sm.Logit(y_train, X_train)
 # basinhopping seems to be the best option
-results = logistic_model.fit(method='basinhopping', full_/assets/images/20181014/output=True, disp=False)
+results = logistic_model.fit(method='basinhopping', full_output=True, disp=False)
 ```
 
 
@@ -308,53 +305,57 @@ print(results.summary())
     Dep. Variable:                      y   No. Observations:                 1442
     Model:                          Logit   Df Residuals:                     1403
     Method:                           MLE   Df Model:                           38
-    Date:                Sun, 14 Oct 2018   Pseudo R-squ.:                  0.2468
-    Time:                        16:16:19   Log-Likelihood:                -241.27
-    converged:                       True   LL-Null:                       -320.31
-                                            LLR p-value:                 1.370e-16
+    Date:                Mon, 15 Oct 2018   Pseudo R-squ.:                  0.4477
+    Time:                        21:42:54   Log-Likelihood:                -95.026
+    converged:                       True   LL-Null:                       -172.05
+                                            LLR p-value:                 6.551e-16
     ==============================================================================
                      coef    std err          z      P>|z|      [0.025      0.975]
     ------------------------------------------------------------------------------
-    x1            -2.3657      1.587     -1.491      0.136      -5.476       0.745
-    x2             4.6784     11.504      0.407      0.684     -17.869      27.226
-    x3           -60.3163     16.888     -3.572      0.000     -93.416     -27.217
-    x4          -769.8548    461.398     -1.669      0.095   -1674.178     134.468
-    x5           798.5442    384.206      2.078      0.038      45.513    1551.575
-    x6          -336.0815    384.750     -0.874      0.382   -1090.177     418.014
-    x7           -66.9826   1996.587     -0.034      0.973   -3980.221    3846.256
-    x8             0.8635      1.128      0.765      0.444      -1.348       3.075
-    x9             1.0404      2.071      0.502      0.615      -3.018       5.099
-    x10           -1.6494   5.64e+04  -2.93e-05      1.000    -1.1e+05     1.1e+05
-    x11           24.2989      9.943      2.444      0.015       4.811      43.787
-    x12         -151.7372    290.912     -0.522      0.602    -721.914     418.439
-    x13            6.3070     20.967      0.301      0.764     -34.788      47.402
-    x14          -47.9024   4435.309     -0.011      0.991   -8740.947    8645.143
-    x15         -101.0329     77.335     -1.306      0.191    -252.607      50.541
-    x16            7.6311   2.73e+04      0.000      1.000   -5.36e+04    5.36e+04
-    x17          -11.3219      6.791     -1.667      0.096     -24.633       1.989
-    x18         -562.5972    217.919     -2.582      0.010    -989.710    -135.484
-    x19          998.9219    321.319      3.109      0.002     369.149    1628.695
-    x20         -173.2017    727.395     -0.238      0.812   -1598.869    1252.466
-    x21            7.7661      6.210      1.251      0.211      -4.405      19.937
-    x22           -2.0126      0.608     -3.312      0.001      -3.204      -0.822
-    x23          183.5842   1142.975      0.161      0.872   -2056.605    2423.774
-    x24           20.4156     14.011      1.457      0.145      -7.045      47.876
-    x25         -546.5319    691.389     -0.790      0.429   -1901.629     808.565
-    x26         -703.6240   1120.388     -0.628      0.530   -2899.544    1492.296
-    x27           56.8181   1.86e+04      0.003      0.998   -3.64e+04    3.65e+04
-    x28            0.2294      0.566      0.406      0.685      -0.879       1.338
-    x29            7.9731      3.956      2.016      0.044       0.220      15.726
-    x30            0.9552      0.320      2.982      0.003       0.327       1.583
-    x31          -31.2224     17.397     -1.795      0.073     -65.320       2.875
-    x32          -19.2718     17.768     -1.085      0.278     -54.096      15.553
-    x33         -598.3440    370.122     -1.617      0.106   -1323.770     127.082
-    x34           -4.1786     10.895     -0.384      0.701     -25.532      17.175
-    x35           -3.2441     11.004     -0.295      0.768     -24.812      18.324
-    x36          150.0190    326.332      0.460      0.646    -489.581     789.619
-    x37            3.1368      1.815      1.729      0.084      -0.420       6.693
-    x38           -2.3905      0.790     -3.027      0.002      -3.939      -0.842
-    x39            3.7818      1.435      2.636      0.008       0.969       6.594
+    x1             3.7276      1.057      3.527      0.000       1.656       5.799
+    x2            -8.6690     19.760     -0.439      0.661     -47.398      30.060
+    x3             6.5320     29.560      0.221      0.825     -51.404      64.468
+    x4             6.0267    451.962      0.013      0.989    -879.802     891.856
+    x5            -0.6295    645.145     -0.001      0.999   -1265.090    1263.831
+    x6             6.6919     79.444      0.084      0.933    -149.016     162.400
+    x7             1.6491   4562.877      0.000      1.000   -8941.425    8944.723
+    x8            -1.4322      2.083     -0.687      0.492      -5.516       2.651
+    x9            -4.5182      5.120     -0.883      0.378     -14.553       5.516
+    x10            1.3307   1.17e+05   1.13e-05      1.000    -2.3e+05     2.3e+05
+    x11           52.0444     18.659      2.789      0.005      15.473      88.615
+    x12           -1.3780    668.740     -0.002      0.998   -1312.084    1309.328
+    x13          -66.7710     69.069     -0.967      0.334    -202.144      68.602
+    x14            1.6982   4602.218      0.000      1.000   -9018.483    9021.879
+    x15          -36.5254    119.068     -0.307      0.759    -269.895     196.844
+    x16            4.7640   4.67e+04      0.000      1.000   -9.16e+04    9.16e+04
+    x17          -45.2825     29.314     -1.545      0.122    -102.737      12.172
+    x18           26.4487    133.842      0.198      0.843    -235.877     288.775
+    x19            7.3615    587.364      0.013      0.990   -1143.850    1158.573
+    x20          -15.1498    219.199     -0.069      0.945    -444.772     414.472
+    x21            8.7405     14.674      0.596      0.551     -20.020      37.501
+    x22           -3.0883      1.520     -2.032      0.042      -6.067      -0.109
+    x23           -3.2841   3232.644     -0.001      0.999   -6339.150    6332.582
+    x24          -51.6663     74.528     -0.693      0.488    -197.739      94.406
+    x25            5.4704    488.129      0.011      0.991    -951.245     962.186
+    x26           -7.3590   2207.177     -0.003      0.997   -4333.347    4318.629
+    x27            4.1483    4.9e+04   8.46e-05      1.000   -9.61e+04    9.61e+04
+    x28            1.2979      0.858      1.513      0.130      -0.384       2.979
+    x29          -14.2841     12.416     -1.150      0.250     -38.620      10.051
+    x30           -0.2821      0.648     -0.435      0.663      -1.552       0.988
+    x31          -91.1302     49.350     -1.847      0.065    -187.854       5.593
+    x32            0.0814     14.340      0.006      0.995     -28.025      28.188
+    x33           -4.9679    782.216     -0.006      0.995   -1538.083    1528.148
+    x34            7.0201     19.479      0.360      0.719     -31.158      45.199
+    x35          -22.0093     26.141     -0.842      0.400     -73.245      29.226
+    x36            1.5358   2830.114      0.001      1.000   -5545.385    5548.456
+    x37            6.9943      2.144      3.262      0.001       2.792      11.197
+    x38           -1.6280      1.123     -1.450      0.147      -3.829       0.573
+    x39           -0.3257      3.186     -0.102      0.919      -6.571       5.919
     ==============================================================================
+    
+    Possibly complete quasi-separation: A fraction 0.19 of observations can be
+    perfectly predicted. This might indicate that there is complete
+    quasi-separation. In this case some parameters will not be identified.
 
 
 
@@ -364,14 +365,15 @@ logloss = -logistic_model.loglike(results.params)
 print("Logloss :", logloss)
 
 train_prediction = results.predict(X_test)
-pred = np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))
+pred = train_prediction
 truth = y_test
 
-print("Accuracy : %.1f%%" % (100.*ms.accuracy_score(truth, pred)))
+print("Accuracy %.1f%%" % 
+      (100.*ms.accuracy_score(truth, np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction))))))
 ```
 
-    Logloss : 241.26818198498043
-    Accuracy : 94.5%
+    Logloss : 95.02632456837271
+    Accuracy 99.2%
 
 
 
@@ -391,7 +393,7 @@ plt.show()
 ```
 
 
-![png](/assets/images/20181014/output_24_0.png)
+![png](/assets/images/20181014/output_23_0.png)
 
 
 
@@ -403,23 +405,23 @@ sign_plevels = plevels[:, ind]
 sign_plevels
 ```
 
-    [ 2 21 18 37]
+    [ 0 36 10 21]
 
 
 
 
 
-    array([[2.99281194e-02, 6.26711618e-01, 9.35274393e-05, 4.66386776e-01],
-           [1.15268487e-02, 8.80223852e-01, 8.84583042e-05, 3.07361389e-01],
-           [3.94300247e-02, 2.56732398e-02, 1.08278346e-04, 2.18138191e-01],
+    array([[0.01308731, 0.18070516, 0.02382528, 0.62671162],
+           [0.00297345, 0.12333307, 0.01630231, 0.88022385],
+           [0.04177204, 0.05760751, 0.02306187, 0.02567324],
            ...,
-           [3.64489389e-03, 3.73884208e-02, 3.66426213e-05, 3.63183830e-01],
-           [6.00903180e-03, 2.68872885e-02, 8.45019448e-05, 4.59624242e-01],
-           [7.17632174e-03, 4.49049015e-01, 5.28617705e-05, 4.25124162e-01]])
+           [0.00306925, 0.00209177, 0.00174422, 0.03738842],
+           [0.00365565, 0.02853169, 0.0092258 , 0.02688729],
+           [0.00422653, 0.06188239, 0.00841454, 0.44904901]])
 
 
 
-### The most significant value seems to be at index 2 which is the third row from plvls thus it is the AFP protein's level. It is confirmed by the wikipedia page as well that it is an indicator of lung cancer. However, even though the accuracy of the predicted values is good, the model is not and that can be seen on the ROC curve.
+### The most significant value seems to be at index 0 which is the first row from plvls thus it is the AFP protein's level. It is confirmed by the wikipedia page as well that it is an indicator of lung cancer. However, even though the accuracy of the predicted values is good, the model is not and that can be seen on the ROC curve.
 
 
 ```python
@@ -432,7 +434,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Logistic model on binary cancer -> healthy or not
 logistic_model = sm.Logit(y_train, X_train)
 # basinhopping seems to be the best option
-results = logistic_model.fit(method='basinhopping', full_/assets/images/20181014/output=True, disp=False)
+results = logistic_model.fit(method='basinhopping', full_output=True, disp=False)
 
 # result summmary with quite a lot of significant values
 print(results.summary())
@@ -442,10 +444,11 @@ logloss = -logistic_model.loglike(results.params)
 print("Logloss :", logloss)
 
 train_prediction = results.predict(X_test)
-pred = np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))
+pred = train_prediction
 truth = y_test
 
-print("Accuracy : %.1f%%" % (100.*ms.accuracy_score(truth, pred)))
+print("Accuracy %.1f%%" % 
+      (100.*ms.accuracy_score(truth, np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction))))))
 
 fpr, tpr, threshold = ms.roc_curve(truth, pred)
 
@@ -466,24 +469,28 @@ plt.show()
     Dep. Variable:                      y   No. Observations:                 1442
     Model:                          Logit   Df Residuals:                     1438
     Method:                           MLE   Df Model:                            3
-    Date:                Sun, 14 Oct 2018   Pseudo R-squ.:                 0.05435
-    Time:                        16:16:20   Log-Likelihood:                -302.90
-    converged:                       True   LL-Null:                       -320.31
-                                            LLR p-value:                 1.329e-07
+    Date:                Mon, 15 Oct 2018   Pseudo R-squ.:                 0.03755
+    Time:                        21:42:55   Log-Likelihood:                -165.59
+    converged:                       True   LL-Null:                       -172.05
+                                            LLR p-value:                  0.004814
     ==============================================================================
                      coef    std err          z      P>|z|      [0.025      0.975]
     ------------------------------------------------------------------------------
-    x1           -51.4781     11.096     -4.639      0.000     -73.226     -29.730
-    x2            -2.0428      0.517     -3.953      0.000      -3.056      -1.030
-    x3             7.3291    218.565      0.034      0.973    -421.050     435.708
-    x4            -2.7037      0.393     -6.885      0.000      -3.473      -1.934
+    x1             3.7369      0.911      4.102      0.000       1.951       5.522
+    x2             0.3410      2.426      0.141      0.888      -4.415       5.097
+    x3          -240.7636     25.488     -9.446      0.000    -290.720    -190.808
+    x4            -9.2729      2.208     -4.201      0.000     -13.600      -4.946
     ==============================================================================
-    Logloss : 302.90334908985494
-    Accuracy : 94.5%
+    
+    Possibly complete quasi-separation: A fraction 0.18 of observations can be
+    perfectly predicted. This might indicate that there is complete
+    quasi-separation. In this case some parameters will not be identified.
+    Logloss : 165.58768191156673
+    Accuracy 98.6%
 
 
 
-![png](/assets/images/20181014/output_27_1.png)
+![png](/assets/images/20181014/output_26_1.png)
 
 
 ## 4. Cross validation
@@ -520,16 +527,16 @@ def cross_validate(plvls, cancer_types, k_fold=5):
         # Logistic model on binary cancer -> healthy or not
         logistic_model = sm.Logit(y_train, X_train)
         # basinhopping seems to be the best option
-        results = logistic_model.fit(method='basinhopping', full_/assets/images/20181014/output=True, disp=False)
+        results = logistic_model.fit(method='basinhopping', full_output=True, disp=False)
 
         # logloss is the negative loglike function
         logloss.append(-logistic_model.loglike(results.params))
 
         train_prediction = results.predict(X_test)
-        pred = np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))
+        pred = train_prediction
         truth = y_test
 
-        accuracy.append(100.*ms.accuracy_score(truth, pred))
+        accuracy.append(100.*ms.accuracy_score(truth, np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))))
 
         fpr[i], tpr[i], threshold = ms.roc_curve(truth, pred)
         
@@ -571,11 +578,11 @@ plot_cross_validated_data(values)
 ```
 
     Mean Accuracy = 85.1%
-    		 Mean logloss = 470.454
+    		 Mean logloss = 470.434
 
 
 
-![png](/assets/images/20181014/output_31_1.png)
+![png](/assets/images/20181014/output_30_1.png)
 
 
 ## 5. Scikit comparison
@@ -620,7 +627,7 @@ clf.coef_
 
 
 ```python
-smclf = sm.Logit(y_train, X_train).fit(method='basinhopping', full_/assets/images/20181014/output=True, disp=False)
+smclf = sm.Logit(y_train, X_train).fit(method='basinhopping', full_output=True, disp=False)
 ```
 
 
@@ -631,20 +638,20 @@ smclf.params
 
 
 
-    array([-3.25101415e+00, -5.33467453e+00,  8.94371208e+00, -1.07864400e+03,
-            1.40772509e+02, -2.64030731e+03,  7.19033658e+02, -1.61976205e+01,
-           -1.82599514e+01,  5.35665876e+01,  3.33287235e+01,  6.76085873e+02,
-           -2.58640904e+01,  1.64759355e+02, -1.36839950e+01, -2.38445356e+01,
-           -3.87617551e+00, -9.37390332e+01, -2.64323116e+03,  1.16111725e+02,
-            1.38793236e+01,  2.31448624e-01, -1.39099075e+02, -1.80529704e+01,
-           -1.00807677e+03,  1.86437291e+03, -6.88778010e+01, -3.28492987e+00,
-            1.23962108e+00, -4.52190356e+00,  4.72540520e+01,  6.06214095e+00,
-           -2.49471887e+02, -8.16212111e+00,  1.54698006e+01,  5.22191737e+02,
-            3.34828249e-01, -2.42129416e+00,  4.38482418e+00])
+    array([-3.22387768e+00, -4.82459242e+00,  8.47257625e+00, -1.07291690e+03,
+            1.43809357e+02, -2.64476560e+03,  7.15330113e+02, -1.65885994e+01,
+           -1.79806999e+01,  5.33958704e+01,  3.35214507e+01,  6.72095874e+02,
+           -2.67618774e+01,  1.62104363e+02, -1.28811089e+01, -2.54467653e+01,
+           -3.85213260e+00, -9.54969343e+01, -2.63774649e+03,  1.19648533e+02,
+            1.37009167e+01,  2.31513267e-01, -1.39479210e+02, -1.73462433e+01,
+           -1.01227642e+03,  1.86133386e+03, -6.88544270e+01, -3.27699019e+00,
+            1.23930995e+00, -4.50896105e+00,  4.67843272e+01,  6.10458336e+00,
+           -2.48495710e+02, -7.98193338e+00,  1.55007443e+01,  5.25445783e+02,
+            3.22225689e-01, -2.42487203e+00,  4.41508794e+00])
 
 
 
-### They differ so maybe the problem doesn't have one solution or doesn't have one best solution. Also the methods with which they are looking for a solution differ as well.
+### They differ so maybe the problem doesn't have one solution or doesn't have one best solution. Also the methods with which they are looking for a solution differ as well. (Update: it turned out that they differ because scikit learn is using regulization by default. )
 
 
 ```python
@@ -665,12 +672,13 @@ def scikit_cross_validate(model, plvls, cancer_types, k_fold=5):
         clf = model.fit(X_train, y_train)
 
         train_prediction = clf.predict(X_test)
-        pred = np.array(list(map(lambda x: 1 if x > 0.5 else 0, train_prediction)))
+        pred_value = clf.decision_function(X_test)
+        pred = train_prediction
         truth = y_test
+        
+        accuracy.append(100.*ms.accuracy_score(truth, train_prediction))
 
-        accuracy.append(100.*ms.accuracy_score(truth, pred))
-
-        fpr[i], tpr[i], threshold = ms.roc_curve(truth, pred)
+        fpr[i], tpr[i], threshold = ms.roc_curve(truth,  pred_value)
         
         auc.append(ms.auc(fpr[i], tpr[i]))
         
@@ -679,8 +687,7 @@ def scikit_cross_validate(model, plvls, cancer_types, k_fold=5):
 
 
 ```python
-values = scikit_cross_validate(LogisticRegression(random_state=42, solver='newton-cg'), 
-                               plvls, cancer_types)
+values = scikit_cross_validate(LogisticRegression(random_state=42, solver='newton-cg'), plvls, cancer_types)
 ```
 
 
@@ -692,7 +699,7 @@ plot_cross_validated_data(values)
 
 
 
-![png](/assets/images/20181014/output_41_1.png)
+![png](/assets/images/20181014/output_40_1.png)
 
 
 ### The results with scikit are 'worse' however the minimization method is different so Statsmodels and Scikit must get different solutions.
@@ -716,7 +723,7 @@ plot_cross_validated_data(values)
 
 
 
-![png](/assets/images/20181014/output_45_1.png)
+![png](/assets/images/20181014/output_44_1.png)
 
 
 ### Linear discriminant analysis seems to fit the data best so far.
@@ -790,11 +797,11 @@ plt.tight_layout()
 ```
 
 
-![png](/assets/images/20181014/output_50_0.png)
+![png](/assets/images/20181014/output_49_0.png)
 
 
 ### What we can learn from this? It is clear that our prediction is not that good. We predicted most of the healthy people helathy but we predicted most of the patients with Pancreas cancer healthy. Not only could we not figure out too well the cancers but also the model categorized most of cancers as Colorectum, however, I must mention that most of cancers is indeed colorectum so our model is not a complete failure.
 
-### It is also intersting that the model was capeable of identifying breast and ovary cancer pretty well and even liver cancer was identified quiet well. 
+### It is also intersting that the model was capeable of identifying breast and ovary cancer pretty well and even liver cancer was identified quiet well.
 
 ## @Regards, Alex
