@@ -564,279 +564,356 @@ template_data
       <td>...</td>
       <td>...</td>
     </tr>
-    <tr>
-      <th>2960</th>
-      <td>-12.346</td>
-      <td>-13.200</td>
-      <td>-12.528</td>
-      <td>-13.070</td>
-      <td>-11.497</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2961</th>
-      <td>-14.542</td>
-      <td>-15.043</td>
-      <td>-14.877</td>
-      <td>-15.328</td>
-      <td>-14.137</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2962</th>
-      <td>11.964</td>
-      <td>11.377</td>
-      <td>11.662</td>
-      <td>11.192</td>
-      <td>12.456</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2963</th>
-      <td>-14.905</td>
-      <td>-15.296</td>
-      <td>-15.261</td>
-      <td>-15.690</td>
-      <td>-14.455</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2964</th>
-      <td>-14.181</td>
-      <td>-14.547</td>
-      <td>-14.574</td>
-      <td>-14.991</td>
-      <td>-13.925</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2965</th>
-      <td>10.809</td>
-      <td>10.371</td>
-      <td>10.450</td>
-      <td>10.013</td>
-      <td>11.155</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2966</th>
-      <td>13.517</td>
-      <td>12.689</td>
-      <td>13.320</td>
-      <td>12.788</td>
-      <td>14.318</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2967</th>
-      <td>-11.146</td>
-      <td>-11.715</td>
-      <td>-11.508</td>
-      <td>-11.933</td>
-      <td>-10.736</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2968</th>
-      <td>15.080</td>
-      <td>14.644</td>
-      <td>14.716</td>
-      <td>14.284</td>
-      <td>15.420</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2969</th>
-      <td>10.834</td>
-      <td>10.270</td>
-      <td>10.521</td>
-      <td>10.058</td>
-      <td>11.300</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2970</th>
-      <td>-14.941</td>
-      <td>-15.377</td>
-      <td>-15.283</td>
-      <td>-15.720</td>
-      <td>-14.459</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2971</th>
-      <td>-13.075</td>
-      <td>-13.774</td>
-      <td>-13.282</td>
-      <td>-13.802</td>
-      <td>-12.182</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2972</th>
-      <td>-12.960</td>
-      <td>-13.365</td>
-      <td>-13.361</td>
-      <td>-13.763</td>
-      <td>-12.641</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2973</th>
-      <td>16.585</td>
-      <td>16.267</td>
-      <td>16.147</td>
-      <td>15.774</td>
-      <td>16.827</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2974</th>
-      <td>-8.859</td>
-      <td>-9.753</td>
-      <td>-9.123</td>
-      <td>-9.616</td>
-      <td>-8.307</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2975</th>
-      <td>12.779</td>
-      <td>12.216</td>
-      <td>12.465</td>
-      <td>12.003</td>
-      <td>13.243</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2976</th>
-      <td>-13.074</td>
-      <td>-13.773</td>
-      <td>-13.282</td>
-      <td>-13.801</td>
-      <td>-12.181</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2977</th>
-      <td>13.875</td>
-      <td>13.048</td>
-      <td>13.677</td>
-      <td>13.145</td>
-      <td>14.673</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2978</th>
-      <td>14.768</td>
-      <td>14.362</td>
-      <td>14.399</td>
-      <td>13.975</td>
-      <td>15.149</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2979</th>
-      <td>12.324</td>
-      <td>11.737</td>
-      <td>12.021</td>
-      <td>11.552</td>
-      <td>12.815</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2980</th>
-      <td>16.041</td>
-      <td>15.671</td>
-      <td>14.996</td>
-      <td>14.750</td>
-      <td>14.993</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2981</th>
-      <td>34.549</td>
-      <td>33.548</td>
-      <td>33.193</td>
-      <td>32.547</td>
-      <td>32.202</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2982</th>
-      <td>35.931</td>
-      <td>34.930</td>
-      <td>34.575</td>
-      <td>33.929</td>
-      <td>33.584</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2983</th>
-      <td>17.048</td>
-      <td>16.213</td>
-      <td>15.806</td>
-      <td>15.366</td>
-      <td>15.939</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2984</th>
-      <td>13.772</td>
-      <td>13.702</td>
-      <td>12.841</td>
-      <td>12.705</td>
-      <td>12.769</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2985</th>
-      <td>35.281</td>
-      <td>34.280</td>
-      <td>33.924</td>
-      <td>33.279</td>
-      <td>32.933</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2986</th>
-      <td>34.518</td>
-      <td>33.517</td>
-      <td>33.162</td>
-      <td>32.516</td>
-      <td>32.171</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2987</th>
-      <td>20.633</td>
-      <td>18.262</td>
-      <td>18.292</td>
-      <td>17.582</td>
-      <td>19.022</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2988</th>
-      <td>36.523</td>
-      <td>35.522</td>
-      <td>35.166</td>
-      <td>34.521</td>
-      <td>34.175</td>
-      <td>1.000</td>
-    </tr>
-    <tr>
-      <th>2989</th>
-      <td>35.397</td>
-      <td>34.397</td>
-      <td>34.041</td>
-      <td>33.396</td>
-      <td>33.050</td>
-      <td>1.000</td>
-    </tr>
   </tbody>
 </table>
 <p>2990 rows × 6 columns</p>
 </div>
 
+---
 
+## After saving the template data and storing it in CSV format, we will need to read and match it with real world data and after that run through the Beck method again.
+
+---
+
+```python
+template_data = pd.read_csv('template_dataset_150_steps_from0to1_approx45000lines.csv')
+template_data.head(n=3)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Unnamed: 0</th>
+      <th>u</th>
+      <th>g</th>
+      <th>r</th>
+      <th>i</th>
+      <th>z</th>
+      <th>redshift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>8.044391</td>
+      <td>6.575220</td>
+      <td>6.266480</td>
+      <td>5.602644</td>
+      <td>5.201868</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>8.065978</td>
+      <td>6.797687</td>
+      <td>6.284164</td>
+      <td>5.788807</td>
+      <td>5.435865</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>5.892363</td>
+      <td>3.422409</td>
+      <td>3.274510</td>
+      <td>2.507776</td>
+      <td>2.082993</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
+```python
+measured_data = pd.read_csv('SDSSDR7-5-percent-err-limit-250000-line.csv')
+measured_data['redshift'] = measured_data['z'] # rename column z to redshift (name mismatch)
+measured_data['r'] = measured_data['m_r']
+measured_data.head(n=3)
+```
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>m_u</th>
+      <th>m_g</th>
+      <th>m_r</th>
+      <th>m_i</th>
+      <th>m_z</th>
+      <th>pm_u</th>
+      <th>pm_g</th>
+      <th>pm_r</th>
+      <th>pm_i</th>
+      <th>pm_z</th>
+      <th>...</th>
+      <th>gr</th>
+      <th>ri</th>
+      <th>iz</th>
+      <th>p_ug</th>
+      <th>p_gr</th>
+      <th>p_ri</th>
+      <th>p_iz</th>
+      <th>z</th>
+      <th>redshift</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>18.72349</td>
+      <td>16.81077</td>
+      <td>15.82313</td>
+      <td>15.38485</td>
+      <td>15.10698</td>
+      <td>18.84772</td>
+      <td>16.89205</td>
+      <td>15.93285</td>
+      <td>15.48446</td>
+      <td>15.26974</td>
+      <td>...</td>
+      <td>0.939638</td>
+      <td>0.407642</td>
+      <td>0.249907</td>
+      <td>1.892926</td>
+      <td>0.911196</td>
+      <td>0.417752</td>
+      <td>0.186763</td>
+      <td>0.073380</td>
+      <td>0.073380</td>
+      <td>15.82313</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>19.95914</td>
+      <td>18.37869</td>
+      <td>17.28570</td>
+      <td>16.84375</td>
+      <td>16.51609</td>
+      <td>20.35225</td>
+      <td>18.61696</td>
+      <td>17.53188</td>
+      <td>17.05937</td>
+      <td>16.80484</td>
+      <td>...</td>
+      <td>1.041871</td>
+      <td>0.409317</td>
+      <td>0.297886</td>
+      <td>1.668472</td>
+      <td>1.033958</td>
+      <td>0.439880</td>
+      <td>0.224745</td>
+      <td>0.188367</td>
+      <td>0.188367</td>
+      <td>17.28570</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>20.94537</td>
+      <td>18.69572</td>
+      <td>17.47588</td>
+      <td>16.93906</td>
+      <td>16.55628</td>
+      <td>20.80478</td>
+      <td>18.68200</td>
+      <td>17.49543</td>
+      <td>16.96157</td>
+      <td>16.60848</td>
+      <td>...</td>
+      <td>1.174170</td>
+      <td>0.507675</td>
+      <td>0.356186</td>
+      <td>2.063087</td>
+      <td>1.140913</td>
+      <td>0.504709</td>
+      <td>0.326489</td>
+      <td>0.156023</td>
+      <td>0.156023</td>
+      <td>17.47588</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 26 columns</p>
+</div>
+
+
+
+#### In order to be able to use later on de column names for the Beck-method
+
+
+```python
+template_data['ug'] = template_data['u'] - template_data['g']
+template_data['gr'] = template_data['g'] - template_data['r']
+template_data['ri'] = template_data['r'] - template_data['i']
+template_data['iz'] = template_data['i'] - template_data['z']
+template_data.head(n=3)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Unnamed: 0</th>
+      <th>u</th>
+      <th>g</th>
+      <th>r</th>
+      <th>i</th>
+      <th>z</th>
+      <th>redshift</th>
+      <th>ug</th>
+      <th>gr</th>
+      <th>ri</th>
+      <th>iz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>8.044391</td>
+      <td>6.575220</td>
+      <td>6.266480</td>
+      <td>5.602644</td>
+      <td>5.201868</td>
+      <td>0.0</td>
+      <td>1.469171</td>
+      <td>0.308739</td>
+      <td>0.663837</td>
+      <td>0.400776</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>8.065978</td>
+      <td>6.797687</td>
+      <td>6.284164</td>
+      <td>5.788807</td>
+      <td>5.435865</td>
+      <td>0.0</td>
+      <td>1.268291</td>
+      <td>0.513523</td>
+      <td>0.495357</td>
+      <td>0.352942</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>5.892363</td>
+      <td>3.422409</td>
+      <td>3.274510</td>
+      <td>2.507776</td>
+      <td>2.082993</td>
+      <td>0.0</td>
+      <td>2.469954</td>
+      <td>0.147899</td>
+      <td>0.766734</td>
+      <td>0.424782</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Representation of the function that will do the template selection based on real world, measured data.
+
+
+```python
+def find_nearest_template_in_measured_data(template_data, measured_data, indices):
+    for row in measured_data[indices].values:
+        print('MEASURED DATA:\t', row)
+        min_ind = np.argmin([np.sqrt(np.sum(np.square(row - val))) for val in template_data[indices].values])
+        print('BEST TEMPLATE DATA: ',template_data[indices].values[min_ind, :], ' - MIN INDEX :', min_ind)
+        break
+```
+
+
+```python
+find_nearest_template_in_measured_data(template_data, measured_data, ['ug', 'gr', 'ri', 'iz', 'redshift' ])
+```
+
+    MEASURED DATA:	 [1.849979  0.9396375 0.4076419 0.2499068 0.0733804]
+    BEST TEMPLATE DATA:  [1.73692124 0.30741608 0.6469574  0.39612702 0.0738255 ]  - MIN INDEX : 3295
+
+
+### Mathing done batching the measured data and finding the nearest match in the template set. The output is N dataframes that are saved in CSV and the stored columns are 'ug', 'gr', 'ri', 'iz', and the 'redshift'.
+
+
+```python
+def find_nearest_template_in_measured_data(template_data, measured_data, indices, batch=100):
+    splitted_datasets = np.split(measured_data[indices].values, batch)
+    dataframes = []
+    for num, dataset in enumerate(splitted_datasets):
+        pd.set_eng_float_format(accuracy=5, use_eng_prefix=True)
+        best_template_data = []
+        for row in dataset:
+            min_ind = np.argmin(np.linalg.norm(template_data[indices].values - row, axis=1))
+            best_template_data.append(template_data[indices].values[min_ind, :])
+        dataframe = pd.DataFrame(data=np.array(best_template_data), columns=indices)
+        dataframe.to_csv('dataframes/dataframe%d.csv' % num)
+    return
+```
+
+
+```python
+find_nearest_template_in_measured_data(template_data, measured_data, ['r', 'ug', 'gr', 'ri', 'iz', 'redshift' ])
+```
+---
+
+### This created 100 dataframes that will need to be concatenated and fed into Beck's method.
+
+## @Regards, Alex
