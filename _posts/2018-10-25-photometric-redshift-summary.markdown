@@ -16,9 +16,9 @@ description: Summary of photometric redshift estimation project
 ---
 
 
-### Abstract:
----
----
+Abstract:
+=============
+
 After reading several papers on the topic I had to reevaluate the
 methods that were used and test their accuracy and re-implement the
 majority of them.
@@ -32,9 +32,6 @@ predict it would be highly beneficial for all.
 My task is to get familiar with these concepts and try to find the best
 among them with machine learning techniques and general clustering
 algorithms.
-
----
----
 
 The problem
 ===========
