@@ -17,7 +17,6 @@ author: alexolar
 description: Following the details of implementation in Róbert Beck's article on photo-z estimation I re-implemented his method.
 ---
 
-
 ## Photometric redshift
 
 Following the previous post about this topic I moved on with implementing the classification method of Róbert Beck, from his [article](http://adsabs.harvard.edu/abs/2016MNRAS.460.1371B). The method containg KNN finding for k >= 100 neighbors and then linear fitting as well. If there are too many outliers some values need to be dropped and the fit must be done again. Clear advantages can be seen using this approach since the fluctuation of the predicted values disappear and leaving out the outliers a much better MSE and significance can be achieved.
@@ -38,7 +37,7 @@ from matplotlib.patches import Patch
 
 
 ```python
-file = "SDSSDR7-no-err-limit-25000-line"
+file = "SDSSDR7-5-percent-err-limit-10000-line"
 dataset = pd.read_csv(file+".csv")
 print(dataset.columns.values)
 ```
@@ -58,8 +57,8 @@ beck_columns = ['m_r', 'ug', 'gr', 'ri', 'iz'] # 5 dimensions
 # Creating training and test sets from data
 mask = np.random.rand(len(dataset)) < 0.8 # make the test set more then 20% of the dataset
 # Convert masked data to np array
-train = dataset[mask]
-test = dataset[~mask]
+train = dataset[~mask]
+test = dataset[mask]
 ```
 
 
@@ -67,7 +66,7 @@ test = dataset[~mask]
 print(train.shape, test.shape)
 ```
 
-    (19923, 24) (5077, 24)
+    (1963, 24) (8037, 24)
 
 
 
@@ -215,11 +214,48 @@ legend_handle = [Patch(facecolor='c', edgecolor='c',
                 Patch(facecolor='r', edgecolor='r',
                          label=('outliers'))]
 plt.legend(handles=legend_handle, loc='upper left', fontsize='x-large')
-plt.show()
 plt.savefig(file+"-without-outliers.png", dpi=166)
 ```
 
-
 ![png](/assets/images/20181008/output_12_0.png)
+
+```python
+import time
+from sklearn.model_selection import train_test_split
+
+def cross_validate(algo, dataset, labels, splits=5, k=10):
+    MAEs = []
+    MSEs = []
+    start = time.time()
+    for i in range(splits):
+        train, test = train_test_split(dataset,
+                            test_size=(1.-1./splits),
+                            random_state=42*(k-i)+i*137)
+        y_test = test['z'].values
+        pred = algo(test, train, labels, k)
+        y_test = y_test.reshape(y_test.size, 1)
+        # Calculating the MAE and MSE
+        MAE = np.sum(np.abs(pred-y_test))/pred.size
+        MSE = np.sum(np.square(pred-y_test))/pred.size
+        MAEs.append(MAE)
+        MSEs.append(MSE)
+    print("Mean MAE : %.5f" % np.mean(MAEs))
+    print("\tStandard deviation of MAE : %.5f" % np.std(MAEs))
+    print("Mean MSE : %.5f" % np.mean(MSEs))
+    print("\tStandard deviation of MSE : %.5f" % np.std(MSEs))
+    end = time.time()
+    print("The operation took %.2f seconds.\n\n" % (end-start))
+```
+
+
+```python
+cross_validate(beck_method, dataset, beck_columns, splits=5, k=100)
+```
+
+    Mean MAE : 0.02670
+    	Standard deviation of MAE : 0.00042
+    Mean MSE : 0.00690
+    	Standard deviation of MSE : 0.00071
+    The operation took 178.60 seconds.
 
 ## @Regards, Alex

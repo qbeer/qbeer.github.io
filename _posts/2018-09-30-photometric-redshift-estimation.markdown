@@ -236,21 +236,18 @@ plot_predictions(pred4, test, "Random forest (batched)") # batched
 ![png](/assets/images/20180930/output_10_3.png)
 
 
-
 ```python
 import time
+from sklearn.model_selection import train_test_split
 
 def cross_validate(algo, dataset, labels, splits=5, k=10):
     MAEs = []
     MSEs = []
-    n_data = dataset.values.shape[0]
-    data_width = n_data // splits
-    dataframes = np.array_split(dataset, splits)
     start = time.time()
     for i in range(splits):
-        test = dataframes[i]
-        frames = [frame for ind, frame in enumerate(dataframes) if ind != i]
-        train = pd.concat(frames)
+        train, test = train_test_split(dataset,
+                            test_size=(1.-1./splits),
+                            random_state=42*(k-i)+i*137)
         y_test = test['z'].values
         y_pred = algo(test, train, labels, k)
         MAEs.append(np.sum(np.absolute(y_pred-y_test))/y_test.shape[0])
@@ -280,38 +277,38 @@ cross_validate(naive_knn, dataset, model_color_indices, splits=5, k=7)
 
     Random forest:
     *******************************
-    Mean MAE : 0.04375
-    	Standard deviation of MAE : 0.00533
-    Mean MSE : 0.01070
-    	Standard deviation of MSE : 0.00665
-    The operation took 16.50 seconds.
+    Mean MAE : 0.04056
+    	Standard deviation of MAE : 0.00602
+    Mean MSE : 0.00787
+    	Standard deviation of MSE : 0.00067
+    The operation took 241.73 seconds.
     
     
     Support vector machine:
     **********************
-    Mean MAE : 0.04513
-    	Standard deviation of MAE : 0.00676
-    Mean MSE : 0.00889
-    	Standard deviation of MSE : 0.00808
-    The operation took 0.50 seconds.
+    Mean MAE : 0.04052
+    	Standard deviation of MAE : 0.00530
+    Mean MSE : 0.00631
+    	Standard deviation of MSE : 0.00083
+    The operation took 3.06 seconds.
     
     
     K-nearest neighbors:
     *************************
-    Mean MAE : 0.02369
-    	Standard deviation of MAE : 0.00231
-    Mean MSE : 0.00722
-    	Standard deviation of MSE : 0.00862
-    The operation took 1.19 seconds.
+    Mean MAE : 0.02438
+    	Standard deviation of MAE : 0.00035
+    Mean MSE : 0.00517
+    	Standard deviation of MSE : 0.00110
+    The operation took 19.48 seconds.
     
     
     Naive K-nearest neighbors:
     *******************
-    Mean MAE : 0.02369
-    	Standard deviation of MAE : 0.00231
-    Mean MSE : 0.00722
-    	Standard deviation of MSE : 0.00862
-    The operation took 164.78 seconds.
+    Mean MAE : 0.02438
+    	Standard deviation of MAE : 0.00035
+    Mean MSE : 0.00517
+    	Standard deviation of MSE : 0.00110
+    The operation took 1137.49 seconds.
     
     
 
@@ -333,38 +330,38 @@ cross_validate(naive_knn, dataset, petro_color_indices, splits=5, k=7)
 
     Random forest:
     ****************************
-    Mean MAE : 0.04492
-    	Standard deviation of MAE : 0.00538
-    Mean MSE : 0.00963
-    	Standard deviation of MSE : 0.00620
-    The operation took 16.47 seconds.
+    Mean MAE : 0.04277
+    	Standard deviation of MAE : 0.00557
+    Mean MSE : 0.00711
+    	Standard deviation of MSE : 0.00031
+    The operation took 150.19 seconds.
     
     
     Support vector machine:
     *******************
-    Mean MAE : 0.05079
-    	Standard deviation of MAE : 0.00594
-    Mean MSE : 0.00930
-    	Standard deviation of MSE : 0.00793
-    The operation took 0.46 seconds.
+    Mean MAE : 0.04644
+    	Standard deviation of MAE : 0.00543
+    Mean MSE : 0.00701
+    	Standard deviation of MSE : 0.00078
+    The operation took 2.45 seconds.
     
     
     K-nearest neighbors:
     **********************
-    Mean MAE : 0.02954
-    	Standard deviation of MAE : 0.00194
-    Mean MSE : 0.00790
-    	Standard deviation of MSE : 0.00856
-    The operation took 1.19 seconds.
+    Mean MAE : 0.02919
+    	Standard deviation of MAE : 0.00022
+    Mean MSE : 0.00570
+    	Standard deviation of MSE : 0.00113
+    The operation took 11.64 seconds.
     
     
     Naive K-nearest neighbors
     *****************
-    Mean MAE : 0.02954
-    	Standard deviation of MAE : 0.00194
-    Mean MSE : 0.00790
-    	Standard deviation of MSE : 0.00856
-    The operation took 163.29 seconds.
+    Mean MAE : 0.02919
+    	Standard deviation of MAE : 0.00022
+    Mean MSE : 0.00570
+    	Standard deviation of MSE : 0.00113
+    The operation took 2391.83 seconds.
     
     
 
