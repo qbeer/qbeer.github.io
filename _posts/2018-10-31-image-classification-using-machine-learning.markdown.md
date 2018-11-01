@@ -2,7 +2,7 @@
 title: Image classification using machine learning on MNIST dataset
 layout: post
 date: 2018-10-31 22:00
-image: "//assets/images/dslogo.png"
+image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
 - datascience
