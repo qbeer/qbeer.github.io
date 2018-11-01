@@ -5,9 +5,9 @@ layout: page
 ![Profile Image]({{ site.url }}/{{ site.picture }})
 
 ---
-I was born in 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behaviour towards Christians, encoded by Paul. That's a little fun fact to start with...
+I was born in 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behavior towards Christians, encoded by Paul. That's a little fun fact to start with...
 
-I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I am now a juniour developer at a fun company in Budapest, Hungary. I love travelling, reading books, coding, studying different cultures, religions and my own as well. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
+I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I am now a junior developer at a fun company in Budapest, Hungary. I love travelling, reading books, coding, studying different cultures, religions and my own as well. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
 
 > However bad life may seem, while there is life there is hope and only death have none. (Theocritus)
 
