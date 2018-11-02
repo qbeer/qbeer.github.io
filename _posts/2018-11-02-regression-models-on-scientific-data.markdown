@@ -21,6 +21,7 @@ author: alexolar
 description: Using different models and experimenting with forward iteretive subset selection I was able to fit the data with different models and acquire usable data
 ---
 
+
 ### Subset selection, regularization
 
 1, Forward stepwise selection
@@ -442,8 +443,8 @@ def plot_cross_validated_data(values, k_fold=5):
 plot_cross_validated_data(cross_validate(plvls.values, cancer_types))
 ```
 
-    Mean Accuracy = 84.7645%
-    		 Mean logloss = 481.168
+    Mean Accuracy = 85.1524%
+    		 Mean logloss = 475.878
 
 
 
@@ -584,7 +585,7 @@ def scikit_cross_validate(model, data, data_labels, k_fold=5):
     auc = []
     for i in range(k_fold):
         # Splitting the randomized data 20%-80%
-        X_train, X_test, y_train, y_test = train_test_split(smt.add_constant(plvls), cancer_types,
+        X_train, X_test, y_train, y_test = train_test_split(smt.add_constant(data), data_labels,
                                                             test_size=1./k_fold,
                                                             random_state=137*i + i*42, shuffle=True)
 
@@ -602,7 +603,7 @@ def scikit_cross_validate(model, data, data_labels, k_fold=5):
 
 
 ```python
-def plot_mse_in_ridge_alpha_range(model, data, data_labels, ran=np.linspace(0.001, 10, 100), k_fold=5):
+def plot_mse_in_ridge_alpha_range(model, data, data_labels, ran=np.linspace(0.001, 1, 30), k_fold=5):
     i = 1
     mses = []
     std_mses = []
@@ -612,7 +613,6 @@ def plot_mse_in_ridge_alpha_range(model, data, data_labels, ran=np.linspace(0.00
         mses.append(np.mean(mse))
         std_mses.append(np.std(mse))
         coefs.append(coef)
-    print('Mean of the coefficients: ', np.mean(coefs, axis=1))
     plt.figure(figsize=(10,6))
     plt.errorbar(ran, mses, yerr=std_mses, fmt='*', elinewidth=1)
     plt.xlabel('Alpha')
@@ -625,54 +625,31 @@ def plot_mse_in_ridge_alpha_range(model, data, data_labels, ran=np.linspace(0.00
 
 ```python
 np.set_printoptions(precision=3)
-plot_mse_in_ridge_alpha_range(Ridge, methyl, ages)
+plot_mse_in_ridge_alpha_range(Ridge, methyl_values, ages)
 ```
 
-    Mean of the coefficients:  [-0.103  0.061  0.06   0.056  0.052  0.048  0.045  0.042  0.04   0.038
-      0.037  0.035  0.034  0.033  0.032  0.032  0.031  0.03   0.03   0.029
-      0.029  0.029  0.028  0.028  0.028  0.028  0.027  0.027  0.027  0.027
-      0.027  0.027  0.027  0.027  0.027  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026
-      0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026  0.026]
 
-
-
-![png](/assets/images/20181102/output_39_1.png)
+![png](/assets/images/20181102/output_39_0.png)
 
 
 
 ```python
 from sklearn.linear_model import Lasso
-plot_mse_in_ridge_alpha_range(Lasso, methyl, ages)
+plot_mse_in_ridge_alpha_range(Lasso, methyl_values, ages)
 ```
 
-    Mean of the coefficients:  [0.029 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-     0.    0.    0.    0.   ]
 
-
-
-![png](/assets/images/20181102/output_40_1.png)
+![png](/assets/images/20181102/output_40_0.png)
 
 
 - (D), Use the best model found by the methods above to predict age from methylation with a 80-20% train-test split (use sklearn train-test split with random_state=0). Plot the scatterplot of true values vs predictions for both the training and the testing set.
 
-Seeing the examples above the Ridge regression is the candidate for sure.
+Seeing the examples above the Ridge regression is the candidate for sure. The regression seesm stable from 0.35 thus I'll set the alpha to be sure to .69
 
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(methyl_values, ages, shuffle=True, random_state=0)
-clf = Ridge(alpha=1.013).fit(X_train, y_train)
+clf = Ridge(alpha=0.69).fit(X_train, y_train)
 pred_train = clf.predict(X_train)
 pred_test = clf.predict(X_test)
 ```
@@ -705,7 +682,7 @@ plot_predictions(y_test, pred_test)
 
 
 ```python
-def plot_coefs(model, data, data_labels, ran=np.linspace(0.1, 1, 25), k_fold=5):
+def plot_coefs(model, data, data_labels, ran=np.linspace(0.1, 4, 35), k_fold=5):
     coefs = []
     for ind, val in enumerate(ran):
         _, coef = scikit_cross_validate(model(alpha=val), data, data_labels, k_fold=k_fold)
@@ -713,11 +690,10 @@ def plot_coefs(model, data, data_labels, ran=np.linspace(0.1, 1, 25), k_fold=5):
     coefs = np.array(coefs).T
     plt.figure(figsize=(12, 12))
     for ind, line in enumerate(coefs):
-        plt.plot(ran, line, 'r--', markersize=3, linewidth=1, label='Coef%d' % ind)
+        plt.plot(ran, line, 'r--', markersize=3, linewidth=1)
     plt.xlabel('alhpa')
     plt.ylabel('coefficient')
     plt.title('Regression coeffiecent distro by alpha parameter')
-    plt.legend(loc='upper right')
     plt.show()
 ```
 
@@ -736,7 +712,7 @@ Lasso regression coefficients
 
 
 ```python
-plot_coefs(Lasso, methyl_values, ages, ran=np.linspace(0.0001,0.05,25))
+plot_coefs(Lasso, methyl_values, ages, ran=np.linspace(0.0015,0.25,35))
 ```
 
 
