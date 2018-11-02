@@ -18,9 +18,8 @@ tag:
 star: true
 category: blog
 author: alexolar
-description: Using different models and experimenting with forward iteretive subset selection I was able to fit the data with different models and acquire usable data
+description: Using different models and experimenting with forward iterative subset selection I was able to fit the data with different models and acquire usable data
 ---
-
 
 ### Subset selection, regularization
 
@@ -393,7 +392,7 @@ def cross_validate(plvls, cancer_types, k_fold=5):
         # Splitting the randomized data 20%-80%
         X_train, X_test, y_train, y_test = train_test_split(smt.add_constant(plvls), cancer_types,
                                                             test_size=1./k_fold,
-                                                            random_state=137*i + i*42)
+                                                            random_state=137*i + i*42, shuffle=True)
 
         # Logistic model on binary cancer -> healthy or not
         logistic_model = Logit(y_train, X_train)
@@ -443,8 +442,8 @@ def plot_cross_validated_data(values, k_fold=5):
 plot_cross_validated_data(cross_validate(plvls.values, cancer_types))
 ```
 
-    Mean Accuracy = 85.1524%
-    		 Mean logloss = 475.878
+    Mean Accuracy = 85.0970%
+    		 Mean logloss = 475.912
 
 
 
@@ -492,19 +491,19 @@ def scikit_cross_validate(model, plvls, cancer_types, k_fold=5):
 
 ```python
 from sklearn.linear_model import LogisticRegression
-plot_cross_validated_data(scikit_cross_validate(LogisticRegression(penalty='l1', C=137), 
+plot_cross_validated_data(scikit_cross_validate(LogisticRegression(penalty='l1', C=156), 
                                                 plvls.values, cancer_types))
 ```
 
-    Mean Accuracy = 84.7645%
-    		 Mean logloss = 0.358
+    Mean Accuracy = 85.0970%
+    		 Mean logloss = 0.356
 
 
 
 ![png](/assets/images/20181102/output_25_1.png)
 
 
-It seems that the scikit regression performs worse which might be do to regularization, which is also possible wih statsmodels. However I am not doing it by using regularized fit via statmodels but trying to disable regularization of the sklearn package. It is not actually possible but setting the `C` parameter large enough (*LoL* **137**) it is possible to calculate them with the same accuracy. [reference](https://stats.stackexchange.com/questions/203740/logistic-regression-scikit-learn-vs-statsmodels)
+It seems that the scikit regression performs worse which might be do to regularization, which is also possible wih statsmodels. However I am not doing it by using regularized fit via statmodels but trying to disable regularization of the sklearn package. It is not actually possible but setting the `C` parameter large enough (**156**) it is possible to calculate them with the same accuracy. [reference](https://stats.stackexchange.com/questions/203740/logistic-regression-scikit-learn-vs-statsmodels)
 
 4, Large dimensional regression
 - Load the prepared data file "methyl.csv" (Which is a subset of the data from the article: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3780611/ )
