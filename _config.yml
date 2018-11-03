@@ -83,8 +83,10 @@ animation: true
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-seo
   - jekyll-gist
   - jekyll-feed
+  - jekyll-sitemap
   - jemoji
   - jekyll-admin
 
