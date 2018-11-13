@@ -1,4 +1,21 @@
-
+---
+title: Logistic regression and SVM classification on famous Titanic data from Kaggle
+layout: post
+date: 2018-11-13 22:27
+image: "/assets/images/dslogo.png"
+headerImage: true
+tag:
+- datascience
+- python
+- classification
+- sklearn
+- regression
+- statistics
+star: true
+category: blog
+author: alexolar
+description: Titanic data
+---
 
 ```python
 import numpy as np
@@ -39,7 +56,6 @@ train.head(n=10)
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>PassengerId</th>
       <th>Survived</th>
       <th>Pclass</th>
       <th>Name</th>
@@ -49,7 +65,6 @@ train.head(n=10)
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
       <td>1</td>
       <td>0</td>
       <td>3</td>
@@ -58,7 +73,6 @@ train.head(n=10)
       <td>22.0</td>
     </tr>
     <tr>
-      <th>1</th>
       <td>2</td>
       <td>1</td>
       <td>1</td>
@@ -67,7 +81,6 @@ train.head(n=10)
       <td>38.0</td>
     </tr>
     <tr>
-      <th>2</th>
       <td>3</td>
       <td>1</td>
       <td>3</td>
@@ -76,7 +89,6 @@ train.head(n=10)
       <td>26.0</td>
     </tr>
     <tr>
-      <th>3</th>
       <td>4</td>
       <td>1</td>
       <td>1</td>
