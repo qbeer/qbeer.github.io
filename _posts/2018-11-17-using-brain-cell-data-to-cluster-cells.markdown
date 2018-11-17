@@ -19,7 +19,7 @@ description: Brain data
 Human schizofrenic brain samples
 ============================
 
-Using density based clustering from `sklearn` I aqcuired some data that represents human brain cells and their diameter/length. Using these cells I calculated the cluster size distribution and visualized the clustered data for many distance cut-off parameters.
+Using density based clustering from `sklearn` I acquired some data that represents human brain cells and their diameter/length. Using these cells I calculated the cluster size distribution and visualized the clustered data for many distance cut-off parameters.
 
 
 ```python
@@ -35,7 +35,7 @@ df1 = pd.read_excel(xlsx, 'Sheet1')
 df1.columns = ['length', 'x', 'y']
 ```
 
-The contents of the datafile.
+The contents of the data file.
 
 
 ```python
@@ -128,7 +128,7 @@ plt.scatter(df1['x'].values, df1['y'].values, s=df1['length'].values, marker='.'
 ![png](/assets/images/20181117/output_7_1.png)
 
 
-Showing the parameters of the outputted result by the classifier. Each datapoint (1862) is labeled by a cluster index and there are 476 core componenets which may or not in separate clusters for sure since there are 115 different labels only. Among these unique labels there is one that is labeled `-1`, the points this corresponds to are outliers, therefore not clustered, most of these points are left out from the histrogram creation to not pollute the significant data.
+Showing the parameters of the outputted result by the classifier. Each data point (1862) is labeled by a cluster index and there are 476 core components which may or not in separate clusters for sure since there are 115 different labels only. Among these unique labels there is one that is labeled `-1`, the points this corresponds to are outliers, therefore not clustered, most of these points are left out from the histogram creation to not pollute the significant data.
 
 
 ```python
@@ -178,7 +178,7 @@ def cluster_size(data, fromEps=300, toEps=700):
     plt.show()
 ```
 
-There is not enough datapoints to tell wheter these are well behaving distributions but for example just by eye-balling the distro at `eps = 500` it seems like log-normal.
+There is not enough data points to tell whether these are well behaving distributions but for example just by eye-balling the distro at `eps = 500` it seems like log-normal.
 
 
 ```python
