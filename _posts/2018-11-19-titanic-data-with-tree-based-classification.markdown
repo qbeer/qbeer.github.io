@@ -23,20 +23,20 @@ Tree based classification
  I am evaluating models on Titanic data acquired from Kaggle. Here I am applying the `DecisionTreeClassifier` from sklearn package and showing how it performs.
 
 
-```
+```python
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, export_graphviz
 from sklearn.metrics import roc_curve, roc_auc_score
 ```
 
 
-```
+```python
 import pandas as pd
 import numpy as np
 ```
 
 
-```
+```python
 data = pd.read_csv("titanic.csv")
 data.head(n=4)
 ```
@@ -144,7 +144,7 @@ data.head(n=4)
 
 
 
-```
+```python
 # Fill age with mean because only some are missing
 data['Age'] = data['Age'].fillna(data['Age'].dropna().mean())
 # Set NaN for Cabin to Unknown because if it would be dropped we would loose ~70% of data
@@ -154,7 +154,7 @@ data = data.dropna()
 ```
 
 
-```
+```python
 gender = set(data['Sex'].values)
 gender = dict(zip(gender, range(len(gender))))
 gender
@@ -162,19 +162,19 @@ data['Sex'] = data['Sex'].map(lambda value: gender[value])
 ```
 
 
-```
+```python
 # It was shown in the previous homework that these values are the important metrics.
 X = data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']]
 y = data['Survived']
 ```
 
 
-```
+```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, random_state=42)
 ```
 
 
-```
+```python
 import graphviz
 from IPython.display import Image  
 !conda install pydotplus -y
@@ -190,7 +190,7 @@ import pydotplus
 
 
 
-```
+```python
 clf = DecisionTreeClassifier(max_leaf_nodes=50).fit(X_train, y_train)
 dot_data = export_graphviz(clf, out_file=None,
                           filled=True, rounded=True,
@@ -209,18 +209,18 @@ Image(graph.create_png(), width=1700, height=1800)
 The first split is done on gender and after that the splits are done differently in the two subtrees. Fare and age play and important role, since they are major splits on almost every node in the tree.
 
 
-```
+```python
 pred_train = clf.predict_proba(X_train)
 pred_test = clf.predict_proba(X_test)
 ```
 
 
-```
+```python
 import matplotlib.pyplot as plt
 ```
 
 
-```
+```python
 plt.figure(figsize=(16, 6))
 plt.subplot(121)
 fpr, tpr, _ = roc_curve(y_train, pred_train[:, 1])
@@ -256,7 +256,7 @@ plt.show()
 It is evident that the classifier pretty much learned the dataset and classified everything correctly whilst it is performing pretty bad on the test set compared to the training data.
 
 
-```
+```python
 from sklearn.model_selection import KFold
 from sklearn.metrics import mean_squared_error
 ```
@@ -264,7 +264,7 @@ from sklearn.metrics import mean_squared_error
 Checking the error during cross validation it can be seen that from 10-60 leaves the test error remains almost the same while the training error constantly decreases. The latter can be explained by the model memorizing the training data.
 
 
-```
+```python
 def dectree_cv_err(X, folds=5, minLeaves=2, maxLeaves=50):
     kf = KFold(n_splits=folds, random_state=42, shuffle=True)
     error = []
@@ -316,7 +316,7 @@ def dectree_cv_err(X, folds=5, minLeaves=2, maxLeaves=50):
 The folds the cross validation is done on does not bare significance in the results. I selected the model with the  best AUC score to use in the future.
 
 
-```
+```python
 dectree_cv_err(X, minLeaves=2, maxLeaves=150) # 5 folds
 ```
 
@@ -330,7 +330,7 @@ dectree_cv_err(X, minLeaves=2, maxLeaves=150) # 5 folds
 The five fold cross validation gives the result that 42 is the most appropiate number of leaves for this problem and it results in a 81% AUC score.
 
 
-```
+```python
 from sklearn.ensemble import ExtraTreesClassifier, GradientBoostingClassifier, RandomForestClassifier
 from xgboost import XGBClassifier
 
@@ -338,7 +338,7 @@ from sklearn.model_selection import cross_val_score
 ```
 
 
-```
+```python
 def test_models(model, X, y):
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, shuffle=True, random_state=42)
     
@@ -406,7 +406,7 @@ plt.show()
 ```
 
 
-```
+```python
 test_models(DecisionTreeClassifier(max_leaf_nodes=42), X, y)
 ```
 
@@ -415,7 +415,7 @@ test_models(DecisionTreeClassifier(max_leaf_nodes=42), X, y)
 
 
 
-```
+```python
 test_models(GradientBoostingClassifier(max_leaf_nodes=42), X, y)
 ```
 
@@ -424,7 +424,7 @@ test_models(GradientBoostingClassifier(max_leaf_nodes=42), X, y)
 
 
 
-```
+```python
 test_models(RandomForestClassifier(max_leaf_nodes=42), X, y)
 ```
 
@@ -433,7 +433,7 @@ test_models(RandomForestClassifier(max_leaf_nodes=42), X, y)
 
 
 
-```
+```python
 clf = ExtraTreesClassifier(max_leaf_nodes=42)
 test_models(clf, X, y)
 ```
@@ -443,7 +443,7 @@ test_models(clf, X, y)
 
 
 
-```
+```python
 import warnings
 warnings.filterwarnings('ignore') # deprecation warning
 test_models(XGBClassifier(), X, y)
@@ -461,7 +461,7 @@ Decision tree from scratch
 Using sample code from [Google ML tutorial](https://github.com/random-forests/tutorials/blob/master/decision_tree.ipynb) and the [video course](https://www.youtube.com/watch?v=LDRbO9a6XPU) where I have found this. I have made the code shorter and reorganized it.
 
 
-```
+```python
 header = np.append(X.columns, 'Survived')
 X_train, X_test = train_test_split(np.append(X.values, y.values.reshape(-1, 1), axis=1),
                                    test_size=.2, shuffle=True, random_state=42)
@@ -476,7 +476,7 @@ X_train.shape, X_test.shape
 
 
 
-```
+```python
 def unique_vals(rows, col):
     """Find the unique values for a column in a dataset."""
     return set([row[col] for row in rows])
@@ -628,7 +628,7 @@ class Decision_Node:
 ```
 
 
-```
+```python
 def build_tree(rows):
     """Builds the tree.
 
@@ -666,7 +666,7 @@ def build_tree(rows):
 ```
 
 
-```
+```python
 def print_tree(node, spacing=""):
     """World's most elegant tree printing function."""
 
@@ -688,12 +688,12 @@ def print_tree(node, spacing=""):
 ```
 
 
-```
+```python
 my_tree = build_tree(X_train)
 ```
 
 
-```
+```python
 print_tree(my_tree)
 ```
 
@@ -727,7 +727,7 @@ print_tree(my_tree)
                     --> True:
       ...
 
-```
+```python
 def classify(row, node):
     """See the 'rules of recursion' above."""
 
@@ -745,7 +745,7 @@ def classify(row, node):
 ```
 
 
-```
+```python
 def convert_leaf(counts):
     """A nicer way to print the predictions at a leaf."""
     total = sum(counts.values()) * 1.0
@@ -758,7 +758,7 @@ def convert_leaf(counts):
 ```
 
 
-```
+```python
 pred_test = []
 for row in X_test:
     pred_test.append(convert_leaf(classify(row, my_tree)))
@@ -771,7 +771,7 @@ pred_train = np.array(pred_train)
 ```
 
 
-```
+```python
 plt.figure(figsize=(16, 6))
 plt.subplot(121)
 fpr, tpr, _ = roc_curve(y_train, pred_train[:, 1])
@@ -807,7 +807,7 @@ plt.show()
 It is almost the same as the scikit learn package with default behaviour:
 
 
-```
+```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, shuffle=True, random_state=42)
 
 clf = DecisionTreeClassifier().fit(X_train, y_train)
