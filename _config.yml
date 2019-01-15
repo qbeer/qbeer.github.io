@@ -7,7 +7,7 @@ description: A blog for me to geek out on things.
 
 # if it's an external image, update below for true
 # better with square images
-external-image: false
+external-image: true
 picture: https://i.imgur.com/RfeW50G.jpg
 
 # If you want to include your resume, set to true
@@ -43,7 +43,7 @@ authors:
     alexolar:
         name: Alex Olar
         bio: Christian, foodie, physicist, tech enthusiast
-        external-image: false
+        external-image: true
         picture: https://i.imgur.com/RfeW50G.jpg
         twitter: qbeer666
         linkedin: alex-olar
