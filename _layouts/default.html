@@ -9,6 +9,10 @@ layout: compress
         {% include analytics-google.html %}
     {% endif %}
 
+    {% if site.adsense-google %}
+        {% include adsense-google.html %}
+    {% endif %}
+
     <meta charset="utf-8">
     <meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1">
     <meta name=viewport content="width=device-width, initial-scale=1">
@@ -47,8 +51,6 @@ layout: compress
     </div>
 
     {% include icons.html %}
-
-    {% include google-ad1.html %}
 
 </body>
 </html>
