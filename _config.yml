@@ -7,6 +7,7 @@ description: A blog for me to geek out on things.
 
 # if it's an external image, update below for true
 # better with square images
+about: true
 external-image: true
 picture: https://i.imgur.com/RfeW50G.jpg
 
@@ -16,7 +17,7 @@ resume: true
 resume-external: true
 resume-url: https://www.linkedin.com/in/alex-olar
 
-url: https://qbeer.github.io
+url: https://olaralex.com
 
 permalink: /:title/
 
@@ -61,7 +62,6 @@ width: normal
 projects: true
 
 # if you don't need "about" or "blog", comment them out below
-about: true
 blog: true
 
 # do you want to show the "read time" of the posts?
