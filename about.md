@@ -2,7 +2,7 @@
 title: About
 layout: page
 ---
-![Profile Image]({{ site.url }}/{{ site.picture }})
+![Profile Image]({{ site.picture }})
 
 ---
 I was born in 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behavior towards Christians, encoded by Paul. That's a little fun fact to start with...
