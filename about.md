@@ -5,7 +5,7 @@ layout: page
 ![Profile Image]({{ site.picture }})
 
 ---
-I was born in 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behavior towards Christians, encoded by Paul. That's a little fun fact to start with...
+I was born on 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behavior towards Christians, encoded by Paul. That's a little fun fact to start with...
 
 I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I am now a junior developer at a fun company in Budapest, Hungary. I love travelling, reading books, coding, studying different cultures, religions and my own as well. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
 
@@ -15,7 +15,9 @@ The first part of this quote was the motto of Stephen Hawking, on of the greates
 
 > What good is it for someone to gain the whole world, yet forfeit their soul? (Mark 8, 36)
 
-This verse from the Bible has accompanied me since I first read it.
+This verse from the Bible has accompanied me since I first read it. And of course I must mention this as well:
+
+> Yesterday is history, tomorrow is a mistery, but today is a gift. That is why it's called the Present. (Master Oogway) 
 
 That's it about me in short, you can find my skills stated here. However, I think that I have a very unique skill set, and there are parts of it which are obviously not stated here. On the other hand, I have shortcomings in every field that I am interested in as well. But who doesn't? :)
 
