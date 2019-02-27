@@ -12,6 +12,7 @@ star: true
 category: project
 projects: true
 author: alexolar
+use_math: true
 description: Summary of photometric redshift estimation project
 ---
 
@@ -267,10 +268,10 @@ calculations it is indeed much worse.
 
 Photometric redshift is defined as:
 
-\begin{aligned}
+\begin{aligned*}
     z = \frac{\lambda_{observed} - \lambda_{emitted}}{\lambda_{emitted}} \\
     \lambda_{observed} = \lambda_{emitted}(1+z)
-\end{aligned}
+\end{aligned*}
 
 Where the emitted spectrum is given from a template set. For this reason
 I used **299** spectrum files with wavelength and spectral value pairs.
