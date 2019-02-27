@@ -183,7 +183,7 @@ According to the article of Beck [@beck] I was able to implement a local
 linear regression method by finding the k nearest neighbor of a test
 data point and fitting a linear function on those with the least-squares
 method. The process is the following: at first I needed to acquire the
-N(=100/166) nearest neighbors, secondly a least squares fitting must
+N($$ = \frac{100}{166} $$) nearest neighbors, secondly a least squares fitting must
 have been done, thirdly a prediction for the fitted nearest neighbors
 must be done to exclude the outlying values, finally the redshift must
 be predicted with the outlying values left out.
@@ -193,7 +193,14 @@ subtracting the mean of the data points and dividing by the standard
 deviation. This ensures that my data is correctly fitted and is less
 prone to rounding errors. The applied equations are the following:
 
-![](/assets/images/20181025/fitting.png)
+$$
+
+\begin{align*}
+        z_{pred, i} = c_{i} + \vec{a}_{i}\dot \vec{d}_{i} \\
+        \chi^{2}_{i} = \sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{w_{j}}
+\end{align*}
+
+$$
 
 Where, according to Beck **d**i contains the **r** band and
 all the color indices **ug**, **gr**, **ri**, **iz**. The photometric redshift
@@ -207,9 +214,16 @@ predicted value, from the measured value, the fitted data point is
 dropped and the fit must be done again without the outlying neighbors.
 The weights ($$w_{j}$$) are all considered to be ones, however a weighted
 nearest neighbor algorithm can be fitted as well by using the standard
-![](/assets/images/20181025/weights.png) weight metrics.
+$$ \frac{1}{dist(point, data_{j})} weight metric.
 
-![](/assets/images/20181025/beck-formulae.png)
+$$
+
+\begin{align*}
+        \delta z_{phot, i} \approx \sqrt{\sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{k}} \\
+        \Big| z_{measured, j} - c_{i} - \vec{a}_{i} \dot \vec{d}_{j} \Big| > 3 \dot \delta z_{phot, i}
+\end{align*}
+
+$$
 
 Results
 -------
@@ -225,7 +239,7 @@ shuffling the dataset for acquiring the most appropriate results.
 However, the fitted data can be qualitatively described by the these
 statements:
 
--   the wave-like shape has disappeared around the $45^{\circ}$$,
+-   the wave-like shape has disappeared around the $$45^{\circ}$$,
     $$z_{pred} = z_{measured}$$ line this is considered good since it
     shows that the fit is actually showing signs of linearity
 
@@ -268,19 +282,29 @@ calculations it is indeed much worse.
 
 Photometric redshift is defined as:
 
-\begin{aligned*}
+$$
+
+\begin{align*}
     z = \frac{\lambda_{observed} - \lambda_{emitted}}{\lambda_{emitted}} \\
     \lambda_{observed} = \lambda_{emitted}(1+z)
-\end{aligned*}
+\end{align*}
+
+$$
 
 Where the emitted spectrum is given from a template set. For this reason
 I used **299** spectrum files with wavelength and spectral value pairs.
 After applying the filters AB magnitudes had been calculated.
 
-![](/assets/images/20181025/flux.png)
+$$
 
-Whereas c is the speed of light $S(\lambda)$ is the spectral function
-and $r(\lambda)$ is the filter function which was acquired from
+\begin{align*}
+        F = \frac{\int S(\lambda)r(\lambda)\lambda d\lambda}{c\int r(\lambda)\frac{1}{\lambda}d\lambda}
+\end{align*}
+
+$$
+
+Whereas c is the speed of light $$S(\lambda)$$ is the spectral function
+and $$r(\lambda)$$ is the filter function which was acquired from
 voservices [@voservices]. Some of the selected spectral functions and
 all the filters are presented below:
 
@@ -292,7 +316,13 @@ extinction ](/assets/images/20181025/filters.png)
 
 The AB magnitudes were calculated as:
 
-![](/assets/images/20181025/abmag.png)
+$$
+
+\begin{align*}
+        m_{ab} = -2.5 \dot log_{10}(F) - 48.6
+\end{align*}
+
+$$
 
 For the integrals I used the following numerical method. I didn’t
 re-sample the data because I couldn’t find a general enough algorithm to
