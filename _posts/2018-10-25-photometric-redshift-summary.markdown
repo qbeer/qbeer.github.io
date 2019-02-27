@@ -183,7 +183,7 @@ According to the article of Beck [@beck] I was able to implement a local
 linear regression method by finding the k nearest neighbor of a test
 data point and fitting a linear function on those with the least-squares
 method. The process is the following: at first I needed to acquire the
-N($$ = \frac{100}{166} $$) nearest neighbors, secondly a least squares fitting must
+N $$ \Big( = \frac{100}{166} \Big) $$ nearest neighbors, secondly a least squares fitting must
 have been done, thirdly a prediction for the fitted nearest neighbors
 must be done to exclude the outlying values, finally the redshift must
 be predicted with the outlying values left out.
@@ -196,13 +196,13 @@ prone to rounding errors. The applied equations are the following:
 $$
 
 \begin{align*}
-        z_{pred, i} = c_{i} + \vec{a}_{i}\dot \vec{d}_{i} \\
-        \chi^{2}_{i} = \sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{w_{j}}
+   z_{pred, i} = c_{i} + \vec{a}_{i}\dot \vec{d}_{i} \\
+   \chi^{2}_{i} = \sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{w_{j}}
 \end{align*}
 
 $$
 
-Where, according to Beck **d**i contains the **r** band and
+Where, according to Beck **d** contains the **r** band and
 all the color indices **ug**, **gr**, **ri**, **iz**. The photometric redshift
 is predicted by doing a linear fit with the *sklearn* package by
 minimizing the $$\chi^{2}$$ for each index.
@@ -219,8 +219,8 @@ $$ \frac{1}{dist(point, data_{j})} $$ weight metric.
 $$
 
 \begin{align*}
-        \delta z_{phot, i} \approx \sqrt{\sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{k}} \\
-        \Big| z_{measured, j} - c_{i} - \vec{a}_{i} \dot \vec{d}_{j} \Big| > 3 \dot \delta z_{phot, i}
+   \delta z_{phot, i} \approx \sqrt{\sum_{j \in NN} \frac{(z_{measured, j} - c_{i} - \vec{a}_{i}\dot \vec{d}_{j})^{2}}{k}} \\
+   \Big| z_{measured, j} - c_{i} - \vec{a}_{i} \dot \vec{d}_{j} \Big| > 3 \dot \delta z_{phot, i}
 \end{align*}
 
 $$
