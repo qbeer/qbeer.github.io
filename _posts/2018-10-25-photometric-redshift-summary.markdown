@@ -214,7 +214,7 @@ predicted value, from the measured value, the fitted data point is
 dropped and the fit must be done again without the outlying neighbors.
 The weights ($$w_{j}$$) are all considered to be ones, however a weighted
 nearest neighbor algorithm can be fitted as well by using the standard
-$$ \frac{1}{dist(point, data_{j})} weight metric.
+$$ \frac{1}{dist(point, data_{j})} $$ weight metric.
 
 $$
 
