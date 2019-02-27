@@ -197,14 +197,14 @@ prone to rounding errors. The applied equations are the following:
 Where, according to Beck **d**i contains the **r** band and
 all the color indices **ug**, **gr**, **ri**, **iz**. The photometric redshift
 is predicted by doing a linear fit with the *sklearn* package by
-minimizing the **\chi^{2}** for each index.
+minimizing the $\chi^{2}$ for each index.
 
 After the fit the k nearest neighbors are gathered and they must be
 predicted with the local linear model. If their relative error
 calculated below is three times bigger, than the deviation of the
 predicted value, from the measured value, the fitted data point is
 dropped and the fit must be done again without the outlying neighbors.
-The weights (**w_{j}**) are all considered to be ones, however a weighted
+The weights ($w_{j}$) are all considered to be ones, however a weighted
 nearest neighbor algorithm can be fitted as well by using the standard
 ![](/assets/images/20181025/weights.png) weight metrics.
 
@@ -225,7 +225,7 @@ However, the fitted data can be qualitatively described by the these
 statements:
 
 -   the wave-like shape has disappeared around the 45**^{\circ}**,
-    **z_{pred} = z_{measured}** line this is considered good since it
+    $z_{pred} = z_{measured}$ line this is considered good since it
     shows that the fit is actually showing signs of linearity
 
 -   the mean squared error is approximately the same as with the KNN
@@ -267,9 +267,10 @@ calculations it is indeed much worse.
 
 Photometric redshift is defined as:
 
-****\begin{aligned}
+\begin{aligned}
     z = \frac{\lambda_{observed} - \lambda_{emitted}}{\lambda_{emitted}} \\
-    \lambda_{observed} = \lambda_{emitted}(1+z)\end{aligned}****
+    \lambda_{observed} = \lambda_{emitted}(1+z)
+\end{aligned}
 
 Where the emitted spectrum is given from a template set. For this reason
 I used **299** spectrum files with wavelength and spectral value pairs.
