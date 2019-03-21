@@ -1,7 +1,7 @@
 ---
 title: Variational autoencoder on the CIFAR-10 dataset 2.
 layout: post
-date: 2019-02-22 18:30
+date: 2019-03-14 18:30
 image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
