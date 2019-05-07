@@ -2,7 +2,7 @@
 title: Network theory - fundementals I.
 layout: post
 date: 2019-05-07 12:00
-image: "/assets/images/make-event-web-about.png"
+image: "/assets/images/networks.jpg"
 headerImage: true
 tag:
 - network theory
