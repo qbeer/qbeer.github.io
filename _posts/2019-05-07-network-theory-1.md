@@ -1,7 +1,7 @@
 ---
 title: Network theory - fundementals I.
 layout: post
-date: 2018-08-10 10:00
+date: 2019-05-07 12:00
 image: "/assets/images/make-event-web-about.png"
 headerImage: true
 tag:
