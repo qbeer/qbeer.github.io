@@ -22,7 +22,7 @@ description: Introduction to network theory, lecture notes based on my universit
 
 The Erdős-Rényi model is based on generating a network with N nodes and distributing M links between them evenly or formalised othewrwise, linking the nodes with probability $$p$$.
 
-It was already discussed here that a two nodes are linked with probability $$p$$ and not linked with probability $$1-p$$ therefore resulting in a Binomial degree distribution and in the $$N \rightarrow \infty$$ limit in a Poisson degree distribution where $$ < k > = Np$$.
+It was already discussed here that a two nodes are linked with probability $$p$$ and not linked with probability $$1-p$$ therefore resulting in a Binomial degree distribution and in the $$N \rightarrow \infty$$ limit in a Poisson degree distribution where $$\textless k \ = Np$$.
 
 The variance can be calculated as well. It can be tiresome to go through $$\sum_{k = 0}^{N}k^{2} \cdot Binom(k, N)$$ which is:
 
