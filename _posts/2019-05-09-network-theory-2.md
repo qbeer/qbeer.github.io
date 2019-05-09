@@ -24,7 +24,7 @@ The Erdős-Rényi model is based on generating a network with N nodes and distri
 
 It was already discussed here that a two nodes are linked with probability $$p$$ and not linked with probability $$1-p$$ therefore resulting in a Binomial degree distribution and in the $$N \rightarrow \infty$$ limit in a Poisson degree distribution where $$<k> = Np$$.
 
-The variance can be calculated as well. It can be tiresome to go through $$\sum_{k = 0}^{N}k^{2} \cdot Binom(k, N)$$
+The variance can be calculated as well. It can be tiresome to go through $$\sum_{k = 0}^{N}k^{2} \cdot Binom(k, N)$$ which is:
 
 $$<k^{2}> ~ = ~ \sum_{k=0}^{N} k^{2}\frac{N!}{(N-k)!k!}p^{k}(1-p)^{N-k}$$
 
