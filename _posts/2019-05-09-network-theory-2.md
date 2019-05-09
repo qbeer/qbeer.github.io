@@ -22,27 +22,27 @@ description: Introduction to network theory, lecture notes based on my universit
 
 The Erdős-Rényi model is based on generating a network with N nodes and distributing M links between them evenly or formalised othewrwise, linking the nodes with probability $$p$$.
 
-It was already discussed here that a two nodes are linked with probability $$p$$ and not linked with probability $$1-p$$ therefore resulting in a Binomial degree distribution and in the $$N \rightarrow \infty$$ limit in a Poisson degree distribution where $$<k> = Np$$.
+It was already discussed here that a two nodes are linked with probability $$p$$ and not linked with probability $$1-p$$ therefore resulting in a Binomial degree distribution and in the $$N \rightarrow \infty$$ limit in a Poisson degree distribution where $$< k > = Np$$.
 
 The variance can be calculated as well. It can be tiresome to go through $$\sum_{k = 0}^{N}k^{2} \cdot Binom(k, N)$$ which is:
 
-$$<k^{2}> ~ = ~ \sum_{k=0}^{N} k^{2}\frac{N!}{(N-k)!k!}p^{k}(1-p)^{N-k}$$
+$$<  k^{2}  > ~ = ~ \sum_{k=0}^{N} k^{2}\frac{N!}{(N-k)!k!}p^{k}(1-p)^{N-k}$$
 
 For this first see:
 
-$$<k> ~ = ~ \sum_{k=0}^{N} k\frac{N!}{(N-k)!k!}p^{k}(1-p)^{N-k} = Np$$
+$$< k > ~ = ~ \sum_{k=0}^{N} k\frac{N!}{(N-k)!k!}p^{k}(1-p)^{N-k} = Np$$
 
-Reparametrizing the equation for $$<k^{2}>$$ :
+Reparametrizing the equation for $$<  k^{2}  >$$ :
 
-$$<k^{2}> ~ = Np(N-1)p + Np$$
+$$<  k^{2}  > ~ = Np(N-1)p + Np$$
 
 Thus the variance is:
 
-$$Var(k) ~ = ~ <k^{2}> - <k>^{2} = Np(1-p)$$
+$$Var(k) ~ = ~ < k^{2} > - < k >^{2} = Np(1-p)$$
 
-In the $$N \rightarrow \infty$$ limit $$p \rightarrow 0$$ while the $$<k>$$ is constant so therefore the variance becomes negligeble. A large Erdős-Rényi graph is extremely homogenous with no outliers.
+In the $$N \rightarrow \infty$$ limit $$p \rightarrow 0$$ while the $$<  k  >$$ is constant so therefore the variance becomes negligeble. A large Erdős-Rényi graph is extremely homogenous with no outliers.
 
-Also, all the nodes have approximately the same clustering coefficient so $$C_{i} \approx <C>$$. It can be interpreted as probability of neighbors $$i$$ being connected which corresponds to $$p = <C>$$.
+Also, all the nodes have approximately the same clustering coefficient so $$C_{i} \approx < C >$$. It can be interpreted as probability of neighbors $$i$$ being connected which corresponds to $$p = < C >$$.
 
 Giant component in the Erdős-Rényi model:
 - Given that the giant component $$S_{1}$$ has a relative size $$S = \frac{S_{1}}{N}$$ the fraction of the nodes that are not in the giant component is $$u = 1 - S$$.
@@ -52,7 +52,7 @@ Giant component in the Erdős-Rényi model:
 - Therefore we found that if $$i$$ is not connected to any other point or connected but not in the giant component for $$N-1$$ points with probability:
     - $$(1-p + pu)^{N-1}$$ which should correspond to not being in the giant component $$u$$
 
-From this equation we can approximate in the large $$N$$ limit that $$<k> = 1$$ is the critical avarage node degree above which a giant component forms.
+From this equation we can approximate in the large $$N$$ limit that $$< k > = 1$$ is the critical avarage node degree above which a giant component forms.
 
 ### Generating function
 
@@ -68,7 +68,7 @@ $$p_{X}(k) = \frac{1}{k!}\frac{dG_{X}(z)}{dz^{k}} \Big| _{z=0}$$
 
 And the m$$th$$ moment is:
 
-$$<X^{m}> ~ = ~ <k^{m}> ~ = ~ \Big[ z\frac{d}{dz} \Big]^{m} G_{X}(z) \Big| _{z = 1}$$
+$$< X^{m} > ~ = ~ < k^{m} > ~ = ~ \Big[ z\frac{d}{dz} \Big]^{m} G_{X}(z) \Big| _{z = 1}$$
 
 For $$n$$ intependent variables $$Z = \sum_{i = 1}^{n}X_{i}$$:
 
@@ -98,9 +98,9 @@ $$G_{I}(x) = \sum_{m=0}^{\infty}p(m)[G_{H}(x)]^{m}x = xG(G_{H}(x))$$
 
 Where $$G$$ is the degree distribution's generating function. From this we can get the mean component size in a random graph:
 
-$$<S> = G'_{I}(1) = [xG(G_{H}(x))]'|_{x=1} =  G(G_{I}(1)) + G'(1)G'_{H}(1)$$
+$$< S > = G'_{I}(1) = [xG(G_{H}(x))]'|_{x=1} =  G(G_{I}(1)) + G'(1)G'_{H}(1)$$
 
-Where $$G'(1) ~ = ~ <k>$$ but and for calculating $$G'_{H}(1)$$ we should see:
+Where $$G'(1) ~ = ~ < k >$$ but and for calculating $$G'_{H}(1)$$ we should see:
 
 $$H(k) = \sum_{m=0}^{\infty}q(m)H_{m}(k-1)$$
 
@@ -116,19 +116,19 @@ $$G'_{H}(1) = \frac{1}{1 - G'_{q}(x)}$$
 
 So we find that the critical point should be at $$G'_{q}(1) = 1$$ since:
 
-$$<S> ~ =  ~ 1 + <k>G'_{H}(1) ~ = ~ 1 + \frac{1}{1 - G'_{q}(1)}$$
+$$< S > ~ =  ~ 1 + < k >G'_{H}(1) ~ = ~ 1 + \frac{1}{1 - G'_{q}(1)}$$
 
 We can actually calculate $$q(k)$$ by simply saying that:
 
-$$P(~node~with~degree~~\underline{k}~~link~at~one~end) ~ = ~\frac{kN_{k}}{\sum_{k'}k'N_{k'}} ~ = ~ \frac{kp(k)}{<k>}$$
+$$P(~node~with~degree~~\underline{k}~~link~at~one~end) ~ = ~\frac{kN_{k}}{\sum_{k'}k'N_{k'}} ~ = ~ \frac{kp(k)}{< k >}$$
 
 There are $$N_{k}$$ nodes with $$k$$ degrees therefore there are $$N_{k}\cdot k$$ links with a $$k$$ degree node at one end. $$q(k)$$ denotes the probability of a link to have a node at one end with $$k$$ other connections so basically the probability of having a node with a $$k+1$$ degree node at one end:
 
-$$q(k) ~ = ~ \frac{k+1}{<k>}p(k+1)$$
+$$q(k) ~ = ~ \frac{k+1}{< k >}p(k+1)$$
 
 And the generating function of this is simple:
 
-$$G_{q}(x) ~ = ~ \sum_{k=0}^{\infty}x^{k}q(k) ~ = ~ \sum_{k=0}^{\infty}x^{k}\frac{k+1}{<k>}p(k+1) ~ = ~ \frac{1}{<k>}\sum_{l=1}^{\infty}lp(l)x^{l-1} ~ = ~ \frac{G'(x)}{<k>}$$
+$$G_{q}(x) ~ = ~ \sum_{k=0}^{\infty}x^{k}q(k) ~ = ~ \sum_{k=0}^{\infty}x^{k}\frac{k+1}{< k >}p(k+1) ~ = ~ \frac{1}{< k >}\sum_{l=1}^{\infty}lp(l)x^{l-1} ~ = ~ \frac{G'(x)}{< k >}$$
 
 We are not done yet, introducing $$q_{m}(k)$$ as the probability of choosing $$m$$ random links that at one end sum to $$k$$ other connections. Therefore the number of second neighbors can be calculated:
 
@@ -140,21 +140,21 @@ $$G_{second}(x) ~ = ~ \sum_{k=0}^{\infty}\sum_{m=0}^{\infty}p(m)q_{m}(x)x^{k} ~ 
 
 Finally:
 
-$$<n_{second}> ~ = ~ G'_{second}(1) ~ = ~ <k>G'_{q}(1) ~ \rightarrow ~ G'_{q}(1) ~ = ~ \frac{<n_{second}>}{<k>}$$
+$$< n_{second} > ~ = ~ G'_{second}(1) ~ = ~ < k >G'_{q}(1) ~ \rightarrow ~ G'_{q}(1) ~ = ~ \frac{< n_{second} >}{< k >}$$
 
 After all we arrive at the concluding formula regarding the giant component size:
 
-$$<S> ~ =  ~ 1 + \frac{<k>}{1 - \frac{<n_{second}>}{<k>}} ~ = ~ 1 + \frac{<n_{second}>^{2}}{<k> - <n_{second}>}$$
+$$< S > ~ =  ~ 1 + \frac{< k >}{1 - \frac{< n_{second} >}{< k >}} ~ = ~ 1 + \frac{< n_{second} >^{2}}{< k > - < n_{second} >}$$
 
-Therefore if $$<k> ~~ < ~~ <n_{second}>$$ a giant component form, otherwise the system is critical or smaller clusters form only.
+Therefore if $$< k > ~~ <  ~~ < n_{second} >$$ a giant component form, otherwise the system is critical or smaller clusters form only.
 
 It was shown that:
 
-$$<n_{second}> ~ = ~ <k>G'_{q}(1) ~ = ~ <k>\sum_{k=0}^{\infty}kq(k) ~ = ~ ... ~ = ~ <k^{2}> - <k>$$
+$$< n_{second} > ~ = ~ < k >G'_{q}(1) ~ = ~ < k >\sum_{k=0}^{\infty}kq(k) ~ = ~ ... ~ = ~ < k^{2} > - < k >$$
 
-***For scale-free networks $$<k^{2}>$$ is always divergent therefore they always contain a giant component!***
+***For scale-free networks $$< k^{2} >$$ is always divergent therefore they always contain a giant component!***
 
-The Erdős-Rényi model does not compare well to real networks, it does not show scale-free behaviour ( *no power law degree distibution* ), doesn't have a large clustering coefficient ( $$<C> ~ \rightarrow ~ 0$$ )and only shows the small-world effect ( small $$<l>$$ ). **It is and important reference system but not more.**
+The Erdős-Rényi model does not compare well to real networks, it does not show scale-free behaviour ( *no power law degree distibution* ), doesn't have a large clustering coefficient ( $$< C > ~ \rightarrow ~ 0$$ )and only shows the small-world effect ( small $$< l >$$ ). **It is and important reference system but not more.**
 
 ## The Watts-Strogatz model
 
@@ -166,27 +166,27 @@ Start from a regular ring of nodes in which the first $$q$$ neighbors are linked
 
 When $$\beta ~ = ~ 0$$ for large $$N$$:
 
-$$<l> ~=~ \frac{N}{4q}$$
+$$< l > ~=~ \frac{N}{4q}$$
 
 And:
 
-$$<C> ~=~ C = \frac{q(q-1)\frac{1}{3}}{q(2q-1)} ~=~ \frac{3q-3}{4q-2}$$
+$$< C > ~=~ C = \frac{q(q-1)\frac{1}{3}}{q(2q-1)} ~=~ \frac{3q-3}{4q-2}$$
 
 Also when $$\beta ~=~ 0$$ we get back the totally random Erdős-Rényi model:
 
-$$<l> ~\propto~ logN ~~and~~ <C> ~=~ \frac{2q}{N-1}$$
+$$< l > ~\propto~ logN ~~and~~ < C > ~=~ \frac{2q}{N-1}$$
 
-There are a range of $$\beta$$ values when $$<l>$$ is relatively low while $$C$$ is still very high, meaning ***high clustering and small wolrd properties***.
+There are a range of $$\beta$$ values when $$< l >$$ is relatively low while $$C$$ is still very high, meaning ***high clustering and small wolrd properties***.
 
     Takeaway:
     It takes a lot of randomness to ruin the clustering, but a very small amount to overcome locality.
 
-Number of random links in the system: $$\beta q N$$. What happens when $$\beta q N << 1$$?
-Basically there will be not many random links that can change the graph thus $$<l> ~\propto~ N$$. In the case when $$\beta q N >> 1$$ then the system becomes random and $$<l> ~\propto~ lnN$$. Approximating the transition at $$\beta_{critical} q N = 1$$!
+Number of random links in the system: $$\beta q N$$. What happens when $$\beta q N < <  1$$?
+Basically there will be not many random links that can change the graph thus $$< l > ~\propto~ N$$. In the case when $$\beta q N  > > 1$$ then the system becomes random and $$< l > ~\propto~ lnN$$. Approximating the transition at $$\beta_{critical} q N = 1$$!
 
 It can be shown that a scaling function where:
 
-$$l = N \cdot f(N/N_{critical}) \\f(x) = \Big(const. ~ x << 1, ~~~ ln(x)/x ~ x >> 1 \Big)$$
+$$l = N \cdot f(N/N_{critical}) \\f(x) = \Big(const. ~ x < <  1, ~~~ ln(x)/x ~ x  > > 1 \Big)$$
 
 From numerical studies $$N_{critical} ~\propto~ \beta^{-\tau}$$, therefore:
 
@@ -226,11 +226,11 @@ Given that at timestep $$t_{i}$$ the degree of node $$i$$ is $$m$$ the constant 
 
 We want to calculate the degree distibution function and expect it to be scale-free. The probabilit of finding a node with degree at least $$k$$ is:
 
-$$P(k) = P(k_{i} < k) = P(m t_{i}^{-\frac{1}{2}}\sqrt{t} < k) = P\Big(\frac{t}{t_{i}} < \Big(\frac{k}{m}\Big)^{2}\Big)$$ 
+$$P(k) = P(k_{i} <  k) = P(m t_{i}^{-\frac{1}{2}}\sqrt{t} <  k) = P\Big(\frac{t}{t_{i}} <  \Big(\frac{k}{m}\Big)^{2}\Big)$$ 
 
 Where:
 
-$$P(k) = P\Big(\frac{t_{i}}{t} > \Big(\frac{m}{k}\Big)^{2}\Big)$$
+$$P(k) = P\Big(\frac{t_{i}}{t}  > \Big(\frac{m}{k}\Big)^{2}\Big)$$
 
 So the relative length of the time steps $$t_{i}/t$$ tells that:
 
