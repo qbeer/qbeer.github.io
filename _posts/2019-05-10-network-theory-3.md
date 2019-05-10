@@ -64,7 +64,7 @@ $$lnG(z) = N\sum_{h'}\rho(h')ln\Big[1 - (1 - z)r(h, h')\Big]$$
 
 For $$z = 1$$ G is $$1$$ since that $$(1-z)$$ multiplicative factor. Therefore $$[lnG(z)]' \mid _{z=1} = G'(z)\mid _{z = 1}$$. we need this because the avarage degree distribution of a node with hidden variable $$h$$ was previous denoted as $$\langle k(h) \rangle$$ corresponds to this derivatie.
 
-$$\langle k(h) \rangle ~=~ G'(z)\mid _{z=1} = [lnG(z)]'\mid _{z=1} ~=~ N\sum_{h'}\rho(h')\frac{r(h, h')}{1 - (1-z)r(h, h')}\Big\mid _{z = 1}$$
+$$\langle k(h) \rangle ~=~ G'(z)| _{z=1} = [lnG(z)]'| _{z=1} ~=~ N\sum_{h'}\rho(h')\frac{r(h, h')}{1 - (1-z)r(h, h')}\Big| _{z = 1}$$
 
 At $$z=1$$ this is simply takes the form:
 
