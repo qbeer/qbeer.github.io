@@ -30,13 +30,13 @@ Let's assumae that $$\rho(h)$$ is the hidden parameter distribution and $$r(h, h
 
 $$P(i~-~j) ~=~ r(h_i, h_j)$$
 
-Given that a degree has a hidden variable $$h$$ what's the probability of it having $$k$$ degreess $$P(k | h)$$:
+Given that a degree has a hidden variable $$h$$ what's the probability of it having $$k$$ degreess $$P(k\mid h)$$:
 
-$$p(k) = \sum_{h}P(k | h)\rho(h)$$
+$$p(k) = \sum_{h}P(k \mid  h)\rho(h)$$
 
 So $$\langle k \rangle$$ can be calculated:
 
-$$\langle k \rangle = \sum_{k}kp(k) = \sum_{k}k\sum_{h}P(k|h)\rho(h) = \sum_{h}\rho(h)\langle k(h) \rangle$$
+$$\langle k \rangle = \sum_{k}kp(k) = \sum_{k}k\sum_{h}P(k\mid h)\rho(h) = \sum_{h}\rho(h)\langle k(h) \rangle$$
 
 Let $$P^{(h)}(k_i, h_i)$$ denote the probability that a node with hidden variable $$h$$ is connected to a node with hidden variable $$h_i$$ and degree $$k_i$$. Therefore $$P(k, h)$$ can be expressed as the product of its neighbors:
 
@@ -54,7 +54,7 @@ And using the binomial theorem this results in:
 
 $$G^{(h)}_{i}(z) ~=~ \Big[1 - (1 - z)r(h_i, h)\Big]^{N_i}$$
 
-Since $$k = \sum_{k_i}k_i$$ and $$P(k | h)$$ is the conolution of $$P^{(h)}(k_i, h_i)$$ distributions:
+Since $$k = \sum_{k_i}k_i$$ and $$P(k \mid  h)$$ is the conolution of $$P^{(h)}(k_i, h_i)$$ distributions:
 
 $$G(z) = \prod_{i}G_{i}^{(h)}(z) = \prod_{i}\Big[1 - (1 - z)r(h_i, h)\Big]^{N_i}$$
 
@@ -62,9 +62,9 @@ Taking the logarithm of this and using that $$N_{i} = \rho(h)N$$:
 
 $$lnG(z) = N\sum_{h'}\rho(h')ln\Big[1 - (1 - z)r(h, h')\Big]$$
 
-For $$z = 1$$ G is $$1$$ since that $$(1-z)$$ multiplicative factor. Therefore $$[lnG(z)]' |_{z=1} = G'(z)|_{z = 1}$$. we need this because the avarage degree distribution of a node with hidden variable $$h$$ was previous denoted as $$\langle k(h) \rangle$$ corresponds to this derivatie.
+For $$z = 1$$ G is $$1$$ since that $$(1-z)$$ multiplicative factor. Therefore $$[lnG(z)]' \mid _{z=1} = G'(z)\mid _{z = 1}$$. we need this because the avarage degree distribution of a node with hidden variable $$h$$ was previous denoted as $$\langle k(h) \rangle$$ corresponds to this derivatie.
 
-$$\langle k(h) \rangle ~=~ G'(z)|_{z=1} = [lnG(z)]'|_{z=1} ~=~ N\sum_{h'}\rho(h')\frac{r(h, h')}{1 - (1-z)r(h, h')}\Big|_{z = 1}$$
+$$\langle k(h) \rangle ~=~ G'(z)\mid _{z=1} = [lnG(z)]'\mid _{z=1} ~=~ N\sum_{h'}\rho(h')\frac{r(h, h')}{1 - (1-z)r(h, h')}\Big\mid _{z = 1}$$
 
 At $$z=1$$ this is simply takes the form:
 
@@ -80,7 +80,7 @@ $$G(z) = e^{(z-1)\langle k(h)\rangle}$$
 
 From previous studies it is know that an exponential generating function corresponds to a Poissin point mass function.
 
-$$P(k | h) = \frac{\langle k(h) \rangle^{k}}{k!}e^{-\langle k(h) \rangle}$$
+$$P(k \mid  h) = \frac{\langle k(h) \rangle^{k}}{k!}e^{-\langle k(h) \rangle}$$
 
 We can move on with this but I don't see the point of defining more joint and porbablities to prove nothing with it at the end.
 
