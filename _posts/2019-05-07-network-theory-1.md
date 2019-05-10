@@ -205,7 +205,7 @@ $$
     k_{i}^{ANND} = \langle k_{j}\rangle _{j ~ linked ~ to ~ i} = \frac{1}{k_{i}}\sum_{j ~ linked ~ to ~ i} k_{j}
 $$
 
-In terms of $$P(k' | k)$$, $$k^{ANND}(k) = \sum_{k'}P(k' | k)k' = \frac{\sum_{k'}k'P(k', k)}{q_{k}}$$.
+In terms of $$P(k' \mid k)$$, $$k^{ANND}(k) = \sum_{k'}P(k' \mid k)k' = \frac{\sum_{k'}k'P(k', k)}{q_{k}}$$.
 
 In case of a neutral network $$P(k, k') = P(k)P(k')$$ and therefore:
 
