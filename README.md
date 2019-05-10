@@ -6,7 +6,7 @@ Forked from [Indigo](https://github.com/sergiokopplin/indigo/fork)
 
 Edited `_config.yml` with your data (check <a href="README.md#settings">settings</a> section)
 
-#### Local testing
+### Local testing
 
 If you want to test locally on your machine, do the following steps also:
 
