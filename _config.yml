@@ -55,7 +55,7 @@ authors:
 width: large
 
 # if you don't need pagination, comment the *paginate* configs below
-paginate: 6
+paginate: 4
 paginate_path: "blog/:num/"
 
 # if you don't need projects, comment the *projects* configs below
