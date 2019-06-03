@@ -26,7 +26,7 @@ I have two implementations, both object-oriented, one of them in Python, using n
 
 ## The Math
 
-Consider an MLP with ***N*** layers, in each layer we are presented with ***M*** inputs. We are multiplying these with weights $$w_{ij}$$ where ***i*** is the layer number while $j$ is the neuron index in the layer. The output size of the layer will be the same as the neuron count in that layer. The feed-forward step for a densely connected neural network in each layer is pretty obvious:
+Consider an MLP with ***N*** layers, in each layer we are presented with ***M*** inputs. We are multiplying these with weights $$w_{ij}$$ where ***i*** is the layer number while $$j$$ is the neuron index in the layer. The output size of the layer will be the same as the neuron count in that layer. The feed-forward step for a densely connected neural network in each layer is pretty obvious:
 
 $$\hat{W}_{(i)}\vec{v}_{input}^{~(i)} + \vec{b}_{ias}^{~(i)} = \vec{a}^{~(i)}_{ctivation}$$
 
@@ -87,7 +87,7 @@ DenseLayer::DenseLayer(unsigned int inputSize, unsigned int units,
 
 ### Back-propagation
 
-Imagining the network as a chain/graph of operations we can easilly use the derivation rule of the composition. On the output of the network we have an objective, for classifiers the goal is to approximate the labels of inputs correctly. We define a loss for this that takes the actual label of the provided inputs and the approximated label. By the approximated label the loss function is a function of all the weights and baises of the network. If we call the output of the network $$\hat{z}$$ and the loss is $$L(\vec{z}, \vec{z}, \Big{\hat{W}_{i}, b_{i}\Big}_{i=1}^{layers})$$ taking the derivative according to $$\vec{x}$$ (the input) can be written as:
+Imagining the network as a chain/graph of operations we can easilly use the derivation rule of the composition. On the output of the network we have an objective, for classifiers the goal is to approximate the labels of inputs correctly. We define a loss for this that takes the actual label of the provided inputs and the approximated label. By the approximated label the loss function is a function of all the weights and baises of the network. If we call the output of the network $$\hat{z}$$ and the loss is $$L\Big(\vec{z}, \hat{z}, \Big(\hat{W}_{i}, b_{i}\Big)_{i=1}^{layers}\Big)$$ taking the derivative according to $$\vec{x}$$ (the input) can be written as:
 
 $$\frac{\partial L}{\partial \vec{x}} = \frac{\partial L}{\partial o_{utput}^{L}}\cdot \frac{\partial o_{utput}^{L}}{\partial o_{utput}^{~(L-1)}}\cdot ... \cdot \frac{\partial o_{utput}^{~(1)}}{\partial \vec{x}}$$
 
