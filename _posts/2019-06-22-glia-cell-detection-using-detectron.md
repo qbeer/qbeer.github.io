@@ -8,10 +8,7 @@ tag:
   - deep learning
   - neural networks
   - machine learning
-  - numpy
-  - cpp
-  - software design
-  - backpropagation
+  - pathology
 star: true
 category: blog
 author: alexolar
