@@ -2,7 +2,7 @@
 title: UNET architecture on multi-gpu for pathological image analysis
 layout: post
 date: 2019-07-05 17:00
-image: "/assets/images/patho.jpg"
+image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
   - deep learning
