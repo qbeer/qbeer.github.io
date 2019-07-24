@@ -1,7 +1,7 @@
 ---
 title: How does a recurrent neural network actually work? An implementation guide with detailed math
 layout: post
-date: 2019-07-05 17:00
+date: 2019-07-24 23:00
 image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
