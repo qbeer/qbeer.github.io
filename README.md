@@ -6,6 +6,17 @@ Forked from [Indigo](https://github.com/sergiokopplin/indigo/fork)
 
 Edited `_config.yml` with your data (check <a href="README.md#settings">settings</a> section)
 
+### Ubuntu installation of Ruby
+
+From [StackOverflow](https://stackoverflow.com/questions/50865403/bundle-install-fails-gem-install-succeeds):
+
+```bash
+sudo apt-get remove ruby
+sudo apt-get install ruby ruby-dev
+sudo gem install bundler
+bundler --version
+```
+
 ### Local testing
 
 If you want to test locally on your machine, do the following steps also:
