@@ -162,5 +162,7 @@ The `grid_plot()` method makes a plot of original and reconstructed images from 
 
 ![generated-samples](/assets/images/20190912/mnist_vae_gen.png)
 
+The whole code base with examples runs is presented on [GitHub](https://github.com/qbeer/wigner-csnl-textures).
+
 ## @Regards, Alex
 
