@@ -1,7 +1,7 @@
 ---
 title: Glia cell detection using FAIR's Detectron2 framework
 layout: post
-date: 2019-10-19 14:00
+date: 2019-12-19 14:00
 image: "/assets/images/glial.jpg"
 headerImage: true
 tag:
