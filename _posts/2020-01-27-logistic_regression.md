@@ -26,7 +26,7 @@ The main goal is to maximize the joint probability of the output label given the
 
 $$p(y | x) = \hat{y}^{y}(1-\hat{y})^{(1-y)}$$
 
-Since this equation gives $$p(y=1 | x) = \hat{y}$$ and $$p(y=0 | x) = (1- \hat{y})$$ and we want $$\hat{y}$$ to represent the probability of a binary classification problem. In logistic regression we apply a sigmoid function to the regression term in order to achieve [0, 1] range and make it a normalized probability:
+Since this equation gives $$$p(y=1 | x) = \hat{y}$$$ and $$p(y=0 | x) = (1- \hat{y})$$ and we want $$\hat{y}$$ to represent the probability of a binary classification problem. In logistic regression we apply a sigmoid function to the regression term in order to achieve [0, 1] range and make it a normalized probability:
 
 $$\hat{y} = sigmoid(a) = sigmoid(w^{T}x + b)$$
 
@@ -70,13 +70,11 @@ $$\frac{\partial L}{\partial w_{p}} = \sum_{q}\frac{\partial L}{\partial a^{(q)}
 
 $$\frac{\partial L}{\partial b} = \sum_{q}\frac{\partial L}{\partial a^{(q)}}\frac{\partial a^{(q)}}{\partial b} = \sum_{q} ( \hat{y}^{(q)} - y^{(q)} ) \cdot 1 \equiv db$$
 
-
 ## Logistic regression in code with L2 weight regularization
 
 No the same in code:
 
-
-```python
+``` python
 import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.metrics import accuracy_score
@@ -84,7 +82,7 @@ from sklearn.metrics import accuracy_score
 
 Using `sklearn` a default binary classification dataset can be loaded and a metric can be used to test accuracy.
 
-```python
+``` python
 X, y = load_breast_cancer(return_X_y=True)
 
 y.reshape(y.shape[0], 1)
@@ -94,9 +92,7 @@ print('Data shape : ', X.shape, '\t labels shape : ', y.shape)
 
     Data shape :  (569, 30) 	 labels shape :  (569,)
 
-
-
-```python
+``` python
 n_samples = X.shape[0]
 
 test_split = np.random.choice(n_samples, size=n_samples // 10, replace=False)
@@ -112,15 +108,11 @@ y_test = y_test.reshape(n_samples // 10, 1)
 X_train.shape, y_train.shape, X_test.shape, y_test.shape
 ```
 
-
-
-
     ((513, 30), (513, 1), (56, 30), (56, 1))
-
 
 Here I implemented some custom splitting technique with `numpy` only but the default `train_test_split` method can be used from `sklearn` as well. Normalizing the dataset is also important to ensure numerical stability.
 
-```python
+``` python
 train_std, train_mean = np.std(X_train, axis=0), np.mean(X_train, axis=0)
 test_std, test_mean = np.std(X_test, axis=0), np.mean(X_test, axis=0)
 
@@ -132,15 +124,9 @@ X_test /= test_std
 X_train.shape, X_test.shape
 ```
 
-
-
-
     ((513, 30), (56, 30))
 
-
-
-
-```python
+``` python
 def sigmoid(x):
     return 1. / (1. + np.exp(-x))
 
@@ -204,3 +190,4 @@ print('Final accuracy : %.2f%%' % (100 * accuracy_score(y_test, y_pred_test.T)))
 Here the final accuracy is 98.21%. Which seems to be pretty amazing for such a simple algorithm.
 
 ## @Regards, Alex
+
