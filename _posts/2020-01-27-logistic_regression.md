@@ -68,13 +68,11 @@ The derivatives are the following:
 
 $$\frac{\partial L}{\partial \hat{y}^{(i)}} = \frac{1 - y^{(i)}}{1- \hat{y}^{(i)}} - \frac{y^{(i)}}{\hat{y}^{(i)}} \equiv d\hat{y}^{(i)}$$
 
-Since we know the chain rule we know that in order to get 
+Since we know the chain rule we know that in order to get
 
 $$\frac{\partial L}{\partial a^{(i)}}$$
 
-we need
-
-$$\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}}$$:
+we need:
 
 $$\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}} = sigmoid(-a^{(j)})sigmoid(a^{(j)})\delta_{ji} = (1 - \hat{y}^{(j)})\hat{y}^{(j)}\delta_{ij}$$
 
@@ -84,15 +82,13 @@ $$\frac{\partial L}{\partial a^{(i)}} = \sum_{j}\frac{\partial L}{\partial \hat{
 
 Moving on the actual learnable parameters
 
-$$\vec{w}, b$$:
-
 $$\frac{\partial L}{\partial w_{p}} = \sum_{q}\frac{\partial L}{\partial a^{(q)}}\frac{\partial a^{(q)}}{\partial w_{p}} = \sum_{q} ( \hat{y}^{(q)} - y^{(q)} ) x^{(q)}_{p} \equiv dw_{p}$$
 
 $$\frac{\partial L}{\partial b} = \sum_{q}\frac{\partial L}{\partial a^{(q)}}\frac{\partial a^{(q)}}{\partial b} = \sum_{q} ( \hat{y}^{(q)} - y^{(q)} ) \cdot 1 \equiv db$$
 
 ## Logistic regression in code with L2 weight regularization
 
-No the same in code:
+Now the same in code:
 
 ``` python
 import numpy as np
