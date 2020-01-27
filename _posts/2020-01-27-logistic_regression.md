@@ -26,29 +26,41 @@ The main goal is to maximize the joint probability of the output label given the
 
 $$p(y | x) = \hat{y}^{y}(1-\hat{y})^{(1-y)}$$
 
-Since this equation gives $$$p(y=1 | x) = \hat{y}$$$ and $$p(y=0 | x) = (1- \hat{y})$$ and we want $$\hat{y}$$ to represent the probability of a binary classification problem. In logistic regression we apply a sigmoid function to the regression term in order to achieve [0, 1] range and make it a normalized probability:
+Since this equation gives:
+
+$$p(y=1 | x) = \hat{y}, \quad  p(y=0 | x) = (1- \hat{y})$$
+
+and we want the predictions to represent the probability of a binary classification problem. In logistic regression we apply a sigmoid function to the regression term in order to achieve [0, 1] range and make it a normalized probability:
 
 $$\hat{y} = sigmoid(a) = sigmoid(w^{T}x + b)$$
 
-Where x is a data point and $w, b$ are the parameters of our regression model. In order to maximize the joint probability we take its logarithmic mapping since the logarithm is a continuous and monotonic function therefore for a data and label pair (x, y) our loss function is:
+Where ***x*** is a data point and ***w***, ***b*** are the parameters of our regression model. In order to maximize the joint probability we take its logarithmic mapping since the logarithm is a continuous and monotonic function therefore for a data and label pair (x, y) our loss function is:
 
 $$ - L(y, \hat{y}) = y\ln\hat{y} + (1 - y)\ln(1 - \hat{y}) = \ln p(y|x)$$
 
-We want to optimize this by stochastic gradient descent so we will need the gradients. For a dataset of $\{\vec{x}^{(i)}, y^{(i)}\}_{i = 1}^{N}$ the computations are the following:
+We want to optimize this by stochastic gradient descent so we will need the gradients. For a dataset of 
 
-The $i$-th activation is:
+$$\{\vec{x}^{(i)}, y^{(i)}\}_{i = 1}^{N}$$
+
+the computations are the following:
+
+The ***i***-th activation is:
 
 $$a^{(i)} = \vec{w}^{T}\vec{x}^{(i)} + b$$
 
-And the $i$-th prediction:
+And the ***i***-th prediction:
 
 $$\hat{y}^{(i)} = sigmoid(a^{(i)}) = \frac{1}{1 + e^{-a^{(i)}}}$$
 
-The $i$-th loss therefore:
+The ***i***-th loss therefore:
 
 $$L(y^{(i)}, \hat{y}^{(i)}) = - \big(y\ln\hat{y}^{(i)} + (1 - y^{(i)})\ln(1 - \hat{y}^{(i)})\big)$$
 
-We still have to define the cost function which is the sum of the losses. If we do stochastic gradient descent we sample a batch of the dataset randomly and calculate the loss for $$1 \leq m < N$$ samples.
+We still have to define the cost function which is the sum of the losses. If we do stochastic gradient descent we sample a batch of the dataset randomly and calculate the loss for 
+
+$$1 \leq m < N$$
+
+samples.
 
 $$J(\vec{w}, b) = \frac{1}{m}\sum_{j = 1}^{m}L(y^{(i)}, \hat{y}^{(i)})$$
 
@@ -56,7 +68,13 @@ The derivatives are the following:
 
 $$\frac{\partial L}{\partial \hat{y}^{(i)}} = \frac{1 - y^{(i)}}{1- \hat{y}^{(i)}} - \frac{y^{(i)}}{\hat{y}^{(i)}} \equiv d\hat{y}^{(i)}$$
 
-Since we know the chain rule we know that in order to get $$\frac{\partial L}{\partial a^{(i)}}$$ we need $$\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}}$$:
+Since we know the chain rule we know that in order to get 
+
+$$\frac{\partial L}{\partial a^{(i)}}$$
+
+we need
+
+$$\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}}$$:
 
 $$\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}} = sigmoid(-a^{(j)})sigmoid(a^{(j)})\delta_{ji} = (1 - \hat{y}^{(j)})\hat{y}^{(j)}\delta_{ij}$$
 
@@ -64,7 +82,9 @@ Therefore:
 
 $$\frac{\partial L}{\partial a^{(i)}} = \sum_{j}\frac{\partial L}{\partial \hat{y}^{(j)}}\frac{\partial \hat{y}^{(j)}}{\partial a^{(i)}} = \hat{y}^{(i)} - y^{(i)} \equiv da^{(i)}$$
 
-Moving on the actual learnable parameters $$\vec{w}, b$$:
+Moving on the actual learnable parameters
+
+$$\vec{w}, b$$:
 
 $$\frac{\partial L}{\partial w_{p}} = \sum_{q}\frac{\partial L}{\partial a^{(q)}}\frac{\partial a^{(q)}}{\partial w_{p}} = \sum_{q} ( \hat{y}^{(q)} - y^{(q)} ) x^{(q)}_{p} \equiv dw_{p}$$
 
