@@ -19,7 +19,7 @@ description: Ways of visualizing neural networks and decision making in neural n
 
 ## Decision making in neural networks
 
-This subject is loosely coupled with visualization since this is a visualization technique, however, it is not visualizing the neural network itself but the decision fields with a neat technique. `GlobalAveragePooling` is a technique used after convolutional layers to e.g. map an `(None, 8, 8, 128)` mapping to a `(None, 1, 1, 128)` mapping. Therefore it is creating a vector out of the last convolutional feature maps which can be fed to densely connected layers. This can also be done with `GlobalMaxPooling` or just flattening the last convolutional feature maps into a large vector but the downside of the former one is that CAM (class activation mapping) works best with average pooling and the former's is its size. Flattening the last convolutional layer invokes creating a large matrix in the next layer of a densely connected network, thus increasing the number of parameters by a vast amount.
+This subject is loosely coupled with feature visualization since this is a visualization technique, however, it is not visualizing the neural network itself but the decision fields with a neat technique, that why it is now called attribution. `GlobalAveragePooling` is a technique used after convolutional layers to e.g. map an `(None, 8, 8, 128)` mapping to a `(None, 1, 1, 128)` mapping. Therefore it is creating a vector out of the last convolutional feature maps which can be fed to densely connected layers. This can also be done with `GlobalMaxPooling` or just flattening the last convolutional feature maps into a large vector but the downside of the former one is that CAM (class activation mapping) works best with average pooling and the former's is its size. Flattening the last convolutional layer invokes creating a large matrix in the next layer of a densely connected network, thus increasing the number of parameters by a vast amount.
 
 ## Class activation maps
 
@@ -32,7 +32,7 @@ $$
 Where **W** correspond to the matrix weights of the dense layer and we drop the bias term since for a large amount of parameters it really doesn't matter that much. Moving on to the feature maps:
 
 $$
-\hat{y}_{i, pre\_softmax} = W_{ij}F^{not\_yet\_avg\_pooled}_{x, y, j}
+CAM_{i} = W_{ij}F^{not\_yet\_avg\_pooled}_{x, y, j}
 $$
 
 Where ***F*** is the feature map and we are doing multiplying each channel by a corresponding constant factor to get **y**. For each element of **y** we gat a class activation mapping (CAM) which we can visualize on top of the input image.
