@@ -40,7 +40,7 @@ The main idea is that neural networks are chaining differentiable computations a
 ### Activation maximization
 
 $$
-x^{*} = argmax_{x} f(x, \var_theta)
+x^{*} = argmax_{x} f(x, \theta)
 $$
 
 Where ***f*** is the ANN and its parameters are all frozen since we are NOT trying to optimize the trained networks but the input image.
