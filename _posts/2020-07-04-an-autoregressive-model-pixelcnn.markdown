@@ -22,7 +22,7 @@ description: Modelling image generation in an autoregressive fashion with the Pi
 An autoregressive model gives prediction on the next value based on all the previous values. In practice this means that given a sequence the probability of that sequence is a random sample from an underlying, assumed distribution for the first element and the next element then conditioned on the first and the third on the previous two and so on.
 
 $$
-    p(\textbf{x}) = \prod*{i = 1}^{D}p(x*{i} | \textbf{x}\_{<i})
+    p(\textbf{x}) = \prod_{i = 1}^{D}p(x*{i} | \textbf{x}_{<i})
 $$
 
 For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
@@ -30,7 +30,7 @@ For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, 
 The aim of this network is to produce $$p(\textbf{x})$$ from $$\textbf{x}$$ and minimize the negative log likelihood by tuning its parameters with stochastic gradient descent. This was originally done with 256 softmax output for each color channel in [PixelCNN](https://arxiv.org/abs/1601.06759). That is computationally non-effective so [PixelCNN++](https://arxiv.org/pdf/1701.05517) came up with a mixture of logistics (probability density) in order to ease computational constraints.
 
 $$
-\nu = pixel*{intensity} \sim \sum_{i = 1}^{K}\pi\_{i}logistic(\mu_i, s_i) = \rho(\nu)
+\nu = pixel*{intensity} \sim \sum_{i = 1}^{K}\pi_i logistic(\mu_i, s_i) = \rho(\nu)
 $$
 
 Where $$K$$ is the number of probability densities while $$\mu_i, s_i$$ are the parameters of the respective logistic densities and $$\pi_i$$ are weighing constant that sum to $$1$$ in order to make the logistic mixture a proper probability density function.
