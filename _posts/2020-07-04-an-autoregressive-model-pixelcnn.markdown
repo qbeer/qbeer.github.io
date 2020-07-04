@@ -23,7 +23,6 @@ An autoregressive model gives prediction on the next value based on all the prev
 
 $$
     p(\textbf{x}) = \prod_{i = 1}^{D} p(x_i \mid \textbf{x}_{ < i})
-    
 $$
 
 For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
