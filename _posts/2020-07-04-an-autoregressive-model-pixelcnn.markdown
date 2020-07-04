@@ -22,7 +22,7 @@ description: Modelling image generation in an autoregressive fashion with the Pi
 An autoregressive model gives prediction on the next value based on all the previous values. In practice this means that given a sequence the probability of that sequence is a random sample from an underlying, assumed distribution for the first element and the next element then conditioned on the first and the third on the previous two and so on.
 
 $$
-    p(\textbf{x}) = \prod_{i = 1}^{D}p(x*{i} | \textbf{x}_{<i})
+    p(x) = \prod_{i = 1}^{D} p(x_{i} | x_{ < i})
 $$
 
 For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
