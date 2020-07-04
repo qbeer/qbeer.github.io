@@ -25,23 +25,23 @@ $$
     p(\textbf{x}) = \prod*{i = 1}^{D}p(x*{i} | \textbf{x}\_{<i})
 $$
 
-For a rectangular image $D = n^2$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
+For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
 
 The aim of this network is to produce $$p(\textbf{x})$$ from $$\textbf{x}$$ and minimize the negative log likelihood by tuning its parameters with stochastic gradient descent. This was originally done with 256 softmax output for each color channel in [PixelCNN](https://arxiv.org/abs/1601.06759). That is computationally non-effective so [PixelCNN++](https://arxiv.org/pdf/1701.05517) came up with a mixture of logistics (probability density) in order to ease computational constraints.
 
 $$
-\nu = pixel*{intensity} \sim \sum*{i = 1}^{K}\pi\_{i}logistic(\mu_i, s_i) = \rho(\nu)
+\nu = pixel*{intensity} \sim \sum_{i = 1}^{K}\pi\_{i}logistic(\mu_i, s_i) = \rho(\nu)
 $$
 
-Where $K$ is the number of probability densities while $\mu_i, s_i$ are the parameters of the respective logistic densities and $\pi_i$ are weighing constant that sum to $1$ in order to make the logistic mixture a proper probability density function.
+Where $$K$$ is the number of probability densities while $$\mu_i, s_i$$ are the parameters of the respective logistic densities and $$\pi_i$$ are weighing constant that sum to $$1$$ in order to make the logistic mixture a proper probability density function.
 
-In [PixelCNN++](https://arxiv.org/pdf/1701.05517) they propose that for normal pixel values in the range of $x \in [0-255]$ we should simply integrate the probability density around the actual pixel value. The choice of logistic functions is driven by the fact that they are analytically integrable therefore:
+In [PixelCNN++](https://arxiv.org/pdf/1701.05517) they propose that for normal pixel values in the range of $$x \in [0-255]$$ we should simply integrate the probability density around the actual pixel value. The choice of logistic functions is driven by the fact that they are analytically integrable therefore:
 
 $$
     P_{\theta}(x) = \int_{x - \frac{1}{2}}^{x + \frac{1}{2}}\rho(\nu)d\nu = \sum_{i=1}^{K}\pi_{i}\Big( \sigma((x + .5 - \mu_i) / s_i) - \sigma((x - .5 - \mu_i) / s_i)\Big)
 $$
 
-Where the neural network instead of 256 values for each color channel output $N\_MIXTURES \cdot 3$ values per color channel corresponding to $(\pi_i, \mu_i, s_i)$. In practice $5-10$ mixtures would suffice. They also propose that for extreme values $0$ or $255$ we should expand the integrals to $-\infty$ and $\infty$ respectively since real pixel distributions are high-tailed:
+Where the neural network instead of 256 values for each color channel output $$N\_MIXTURES \cdot 3$$ values per color channel corresponding to $$(\pi_i, \mu_i, s_i)$$. In practice $$5-10$$ mixtures would suffice. They also propose that for extreme values $$0$$ or $$255$$ we should expand the integrals to $$-\infty$$ and $$\infty$$ respectively since real pixel distributions are high-tailed:
 
 $$
     P_{\theta}(x \leq 0) = \sum_{i} \pi_i \sigma((x + .5 - \mu_i) / s_i)
@@ -51,7 +51,7 @@ $$
     P_{\theta}(x \geq 255) = \sum_{i} \pi_i \Big(1 - \sigma((x - .5 - \mu_i) / s_i)\Big)
 $$
 
-The original implementation is a fully convolutional network with several residual blocks and two types of different masks. The creation of these masks are probably the trickiest part. The main goal is to make the current pixel value unseen to the model. This can be done with masking convolutional kernels. The first type of mask is used during the first convolution from the input, it conditions R on nothing, G on R and B on R, G. The later convolutions can be conditioned on the resulting R, G, B channels. (RGB $\rightarrow$ RRRGGGBBB $\rightarrow$ RRRRRRRRRGGGGGGGGGBBBBBBBBB $\rightarrow$ etc.) this way no output pixel has seen more than the previous pixels (the receptive field is actually triangular and there is some blind spot that was fixed in with [GatedPixelCNN](https://arxiv.org/abs/1606.05328)). I think here only code speaks:
+The original implementation is a fully convolutional network with several residual blocks and two types of different masks. The creation of these masks are probably the trickiest part. The main goal is to make the current pixel value unseen to the model. This can be done with masking convolutional kernels. The first type of mask is used during the first convolution from the input, it conditions R on nothing, G on R and B on R, G. The later convolutions can be conditioned on the resulting R, G, B channels. (RGB $$\rightarrow$$ RRRGGGBBB $$\rightarrow$$ RRRRRRRRRGGGGGGGGGBBBBBBBBB $$\rightarrow$$ etc.) this way no output pixel has seen more than the previous pixels (the receptive field is actually triangular and there is some blind spot that was fixed in with [GatedPixelCNN](https://arxiv.org/abs/1606.05328)). I think here only code speaks:
 
 ```python
 def create_mask(kernel, mask_type):
@@ -95,7 +95,7 @@ I also have an implementation but the negative log likelihood calculation is uns
 
 ## More code
 
-Mask creation which is the most intricate part of the CNN implementation was discussed above. The most complex part of the implementation would be the negative log likelihood calculation. Given the above equations we have the network to output the means $\mu_i$, scaling factors $s_i$ and mixture weights $pi_i$. The output of the network for RGB images therefoe consist of these three parameters for each color channel and for K mixture of logistic functions. The output size is therefore $3 * K * 3$. Here I'll explain the negative log likelihood generation in detail:
+Mask creation which is the most intricate part of the CNN implementation was discussed above. The most complex part of the implementation would be the negative log likelihood calculation. Given the above equations we have the network to output the means $$\mu_i$$, scaling factors $$s_i$$ and mixture weights $$pi_i$$. The output of the network for RGB images therefoe consist of these three parameters for each color channel and for K mixture of logistic functions. The output size is therefore $$3 * K * 3$$. Here I'll explain the negative log likelihood generation in detail:
 
 ```python
 def neg_log_likelihood(target, output, n_mixtures, input_channels=3):
