@@ -22,7 +22,7 @@ description: Modelling image generation in an autoregressive fashion with the Pi
 An autoregressive model gives prediction on the next value based on all the previous values. In practice this means that given a sequence the probability of that sequence is a random sample from an underlying, assumed distribution for the first element and the next element then conditioned on the first and the third on the previous two and so on.
 
 $$
-    p(x) = \prod_{i = 1}^{D} p(x_{i} | x_{ < i})
+    p(\textbf{x}) = \Pi_{i = 1}^{D} p(x_i | \textbf{x}_{ < i})
 $$
 
 For a rectangular image $$D = n^2$$ and we need to impose raster scan ordering, meaning that we assume that the underlying generating process of the image is from top-to-bottom, left-to-right and R-G-B. This is rather non-intuitive but this is the way it was proposed and it seems to be working in [PixelRNN/CNN](https://arxiv.org/abs/1601.06759), [Conditional PixelCNN](https://arxiv.org/abs/1606.05328), [PixelCNN++](https://arxiv.org/pdf/1701.05517).
@@ -133,7 +133,7 @@ def neg_log_likelihood(target, output, n_mixtures, input_channels=3):
                             )  # reduce to sum of negative log_likelihood
 ```
 
-We should reshape the output of the neural network to get the parameters for each color channel. Therefore extract the means, the scaling factors and the mixture weights. The mixture weights should be scaled to sum to 1, therefore apply a softmax function on them. Afterwards just stack the targets on top of each other to subtract the means of the same shape and to scale them all with the appropriate scaling factore that I made an inverse to make the calculation somewhat stable. Afterwards we could calculate the above described pixel probabilities with using the targets and the network outputs as the logistics parameters'. For extreme pixel values (-1, 1 or 0, 255) I use the appropriate probabilities with `tf.where`. Afterward I take the log of all probabilities and sum them on all the pixel values and mean them for the batch, take the negative and return it as the negative log likelihood on the batch. 
+We should reshape the output of the neural network to get the parameters for each color channel. Therefore extract the means, the scaling factors and the mixture weights. The mixture weights should be scaled to sum to 1, therefore apply a softmax function on them. Afterwards just stack the targets on top of each other to subtract the means of the same shape and to scale them all with the appropriate scaling factore that I made an inverse to make the calculation somewhat stable. Afterwards we could calculate the above described pixel probabilities with using the targets and the network outputs as the logistics parameters'. For extreme pixel values (-1, 1 or 0, 255) I use the appropriate probabilities with `tf.where`. Afterward I take the log of all probabilities and sum them on all the pixel values and mean them for the batch, take the negative and return it as the negative log likelihood on the batch.
 
 ## Results
 
