@@ -50,7 +50,7 @@ Where $$\hat{A}$$ is the normalized adjecency matrix with self connections inclu
 
 And $$W$$ are the learnable weights. These are formulas derived by simplifications of the convolutional operation. It only includes first-neighbors and features a renormalization for computational stability.
 
-In the VGAE paper they use this in order to derive meaningful latent representations using a matrix of latent embeddings and trying to restore $\hat{A}$ by optimizing the ELBO. They use a non-variational method as well which is much simpler in equations:
+In the VGAE paper they use this in order to derive meaningful latent representations using a matrix of latent embeddings and trying to restore $$\hat{A}$$ by optimizing the ELBO. They use a non-variational method as well which is much simpler in equations:
 
 ![vgae-gae](../assets/images/20200721/vgae_gae.png)
 
@@ -152,7 +152,7 @@ They also use a regulrization technique for smoother communities but that is not
 
 ![gumbel-softmax](../assets/images/20200721/gumbel_softmax.png)
 
-## [GraphZoom](https://openreview.net/pdf?id=r1lGO0EKDH)  (2020)
+## 11. [GraphZoom](https://openreview.net/pdf?id=r1lGO0EKDH)  (2020)
 
 GraphZoom is a 2020 ICLR paper. It is basically defines a new way to add node features to topological structure via graph fusion. They build a kNN graph on the node features and weigh it by the cosine similarity between the node features. This matrix is then added with a weighing factor to the adjecency matrix of the original graph. This introduces new weights and can reweigh existing ones as well.
 
