@@ -2,12 +2,10 @@
 title: About
 layout: page
 ---
-![Profile Image]({{ site.picture }})
+![Profile Image]({{ site.sara_and_alex }})
 
 ---
-I was born on 06/06/'96, due to this fact my favorite number is 666 which most probably means Nero cesar due to the savage behavior towards Christians, encoded by Paul. That's a little fun fact to start with...
-
-I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I am now a junior developer at a fun company in Budapest, Hungary. I love travelling, reading books, coding, studying different cultures, religions and my own as well. I started this blog to showcase my knowledge, interests and views about 'this mess' in general.
+I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I was a junior developer at a fun company in Budapest, afterwards tried a data science job at Ericsson, which was not my cup of tea and currently I am part of a bioinformatics research group and doing a CS PhD at Eötvös Loránd University. I love travelling, reading books, coding and last but not least my wife, Sára. I started this blog to showcase my knowledge, interests and views about machine learning in general. There is no strict order in which to read posts and there are most probably a lot of mistakes in some of them but I always try to give the best explanations according to my, then current understanding of the topic. Below I present some quotes that inspire me a lot:
 
 > However bad life may seem, while there is life there is hope and only death have none. (Theocritus)
 
@@ -19,34 +17,6 @@ This verse from the Bible has accompanied me since I first read it. And of cours
 
 > Yesterday is history, tomorrow is a mistery, but today is a gift. That is why it's called the Present. (Master Oogway) 
 
-That's it about me in short, you can find my skills stated here. However, I think that I have a very unique skill set, and there are parts of it which are obviously not stated here. On the other hand, I have shortcomings in every field that I am interested in as well. But who doesn't? :)
+That's it about me in short, read on dear friend.
 
-### Skills
----
-
-* HTML + CSS
-* Responsive design (Mobile First)
-* Javascript, TypeScript (Design Patterns, * Testing)
-* NodeJS
-* Angular (from v5) + NgRX and RxJS
-* Java
-* Git
-* MySQL - MongoDB
-* Scrum and Kanban, Agile development
-* Docker, CI, GitLab
-* Scientific Python
-* modern C++
-
----
-
-<h2>Projects</h2>
-
-<ul>
-	<li><a href="https://makevents.herokuapp.com">MakeEventsApp</a></li>
-	<li><a href="https://github.com/qbeer/EventsAppFE">Events App Frontend</a></li>
-	<li><a href="https://github.com/qbeer/EventsAppBE">Events App Backend</a></li>
-	<li><a href="http://olaralex.web.elte.hu">University Site</a></li>
-	<li><a href="https://github.com/qbeer/alt_rel/blob/master/2017_11_16/altrel.pdf">General Relativity Notes (in Hungarian)</a></li>
-	<li><a href="https://github.com/qbeer/CBM-projects/blob/master/latex/gsi.pdf">Work with the CBM/FAIR simulation</a></li>
-	<li><a href="https://github.com/qbeer/szakdoli/blob/master/szakdoli.pdf">BSc Thesis work (in Hungarian)</a></li>
-</ul>
+## @Regards, Alex
