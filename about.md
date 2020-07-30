@@ -2,7 +2,7 @@
 title: About
 layout: page
 ---
-![Profile Image]({{ site.sara_and_alex }})
+![Profile Image]({{ site.married }})
 
 ---
 I am passionate about learning new things, that's why I become a physicist primarily and that's why I will most probably not work in Physics. I was a junior developer at a fun company in Budapest, afterwards tried a data science job at Ericsson, which was not my cup of tea and currently I am part of a bioinformatics research group and doing a CS PhD at Eötvös Loránd University. I love travelling, reading books, coding and last but not least my wife, Sára. I started this blog to showcase my knowledge, interests and views about machine learning in general. There is no strict order in which to read posts and there are most probably a lot of mistakes in some of them but I always try to give the best explanations according to my, then current understanding of the topic. Below I present some quotes that inspire me a lot:
