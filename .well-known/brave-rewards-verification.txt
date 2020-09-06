@@ -1,0 +1,4 @@
+This is a Brave Rewards publisher verification file.
+
+Domain: olaralex.com
+Token: 86f533ef1c464e49fdd3d4b18152bf00efa7c211b371b93b259f90aaffb72abf
