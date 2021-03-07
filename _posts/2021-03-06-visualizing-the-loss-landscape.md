@@ -2,7 +2,7 @@
 title: Visualizing the loss landscape
 layout: post
 date: 2021-03-06 17:00
-image: "/assets/images/20210306/mobilenet_v2_log_surface_imagenetv2.pngulenet.png"
+image: "/assets/images/20210306/mobilenet_v2_log_surface_imagenetv2.png"
 headerImage: true
 tag: 
   + deep learning
@@ -28,7 +28,7 @@ $$
 Where **y(x)** is the one-hot distribution for the appropiate class of the sample **x**. What's there to visualize on the loss? It is a function of the dataset we evaluate it on and the model's parameters. The loss surface can be defined with respect to the model parameters. As modern convolutional networks can have millions (way more in some cases) of parameters a multitude of ways have been developed to use them to visualize the loss surface in lower dimensions. The paper [Visualizing the Loss Landscape of Neural Nets](https://arxiv.org/abs/1712.09913) proposes a solution of visualizing the loss surface with respec to modifying the weights of the underlying neural net in random, normalized directions.
 
 $$
-f(\alpha, \beta) = L(\theta + \alpha \ gamma + \beta \eta)
+f(\alpha, \beta) = L(\theta + \alpha \delta + \beta \eta)
 $$
 
 Where $$\boldsymbol{\gamma}, \boldsymbol{\eta}$$ are random directions in the vector space of the model weights. This method made it possible to parametrize the surface with $$\alpha, \beta$$ parameters and therefore we can calculate its values alongside a 2D grid.
