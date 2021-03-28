@@ -1,7 +1,7 @@
 ---
 title: Advanced image classification - In Class Kaggle challenge
 layout: post
-date: 2019-05-20 10:00
+date: 2021-05-20 10:00
 image: "/assets/images/dslogo.png"
 headerImage: true
 tag:
