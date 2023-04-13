@@ -19,7 +19,7 @@ description: Working fast neural style transfer implementation
 
 # Updates on previous posts
 
-I wrote about neural style transfer previously in [this](https://olaralex.com/neural-style-transfer/) and [this](https://olaralex.com/fast-neural-style-transfer/) post and I finally corrected my code for the latter to work properly. :)
+I wrote about neural style transfer previously in [this](https://qbeer.github.io/neural-style-transfer/) and [this](https://qbeer.github.io/fast-neural-style-transfer/) post and I finally corrected my code for the latter to work properly. :)
 
 # Fast neural style transfer
 

@@ -19,7 +19,7 @@ description: I played around a bit with neural style transfer, not fully working
 
 # Neural style transfer
 
-I wrote about neural style transfer previously in [this](https://olaralex.com/neural-style-transfer/) blog post and recently I found an article which is by no means recent but fascinated me. Machine learning can be great fun and people are doing loads of stuff in this filed that is suprisingly original. When I tumbled upon J.C. Johnson's et al. [article](https://arxiv.org/abs/1603.08155)) about fast neural style transfer I was eager to understand it.
+I wrote about neural style transfer previously in [this](https://qbeer.github.io/neural-style-transfer/) blog post and recently I found an article which is by no means recent but fascinated me. Machine learning can be great fun and people are doing loads of stuff in this filed that is suprisingly original. When I tumbled upon J.C. Johnson's et al. [article](https://arxiv.org/abs/1603.08155)) about fast neural style transfer I was eager to understand it.
 
 The main point of neural style transfer was that the algorithm optimized one image with many iterations in order to transfer the style of an other image to it. This is a quite long iterative process but the results are worth it.
 

@@ -23,7 +23,7 @@ description: In this series of posts I am goind to collect what I have learnt so
 
 # Intro
 
-I have written some posts about autoencoders [before](https://olaralex.com/autoencoders/) and also about VAEs [1.](https://olaralex.com/variational-auto-encoder-with-cifar-10/), [2.](https://olaralex.com/variational-autoencoders/) but these ones had some serious issues and I haven't provied you with my implementation. Currently I am working on a project to build hierarchical models to better understand the visual cortex and the behaviour of V1 and V2. I've been through several weeks of GPU training so far and countless hours of coding and tweaking so I am going to present now what I accomplished so far.
+I have written some posts about autoencoders [before](https://qbeer.github.io/autoencoders/) and also about VAEs [1.](https://qbeer.github.io/variational-auto-encoder-with-cifar-10/), [2.](https://qbeer.github.io/variational-autoencoders/) but these ones had some serious issues and I haven't provied you with my implementation. Currently I am working on a project to build hierarchical models to better understand the visual cortex and the behaviour of V1 and V2. I've been through several weeks of GPU training so far and countless hours of coding and tweaking so I am going to present now what I accomplished so far.
 
 ## Variational Autoencoders
 

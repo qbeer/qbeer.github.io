@@ -22,7 +22,7 @@ description: Working multi-style neural transfer implementation
 
 # Multi-style transfer based on the [fast stilization paper](https://arxiv.org/pdf/1610.07629.pdf)
 
-I wrote about the original [neural style transfer](https://olaralex.com/neural-style-transfer/) and the [fast neural style transfer](https://olaralex.com/fast-neural-style-transfer-II/) papers before in detail. The point of implementing fast-stylization was to use PyTorch (primarily) and to be able to create reproducible code and last but not least for fun.
+I wrote about the original [neural style transfer](https://qbeer.github.io/neural-style-transfer/) and the [fast neural style transfer](https://qbeer.github.io/fast-neural-style-transfer-II/) papers before in detail. The point of implementing fast-stylization was to use PyTorch (primarily) and to be able to create reproducible code and last but not least for fun.
 
 ## Method
 

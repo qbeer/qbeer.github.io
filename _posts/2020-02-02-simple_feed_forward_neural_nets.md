@@ -22,7 +22,7 @@ I've did this a while ago but I want to clarify this topic with full derivation 
 
 ### Derivation
 
-As we've seen in the previous post of [logistic regression](https://olaralex.com/logistic_regression/) the goal is to get the derivative of the weights and biases in each layer by applying the chain rule. So if we have an activation function ***f*** and weights **W** and biases **b** then the applying the chain rule for the last layer the following is applicable:
+As we've seen in the previous post of [logistic regression](https://qbeer.github.io/logistic_regression/) the goal is to get the derivative of the weights and biases in each layer by applying the chain rule. So if we have an activation function ***f*** and weights **W** and biases **b** then the applying the chain rule for the last layer the following is applicable:
 
 $$A^{[1]} = W^{[1]}X + b^{[1]}$$
 
